@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestion Classe CM1</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vert-tableau:#123A2C;
+  --vert-tableau-2:#0B2A20;
+  --vert-vif:#157A53;
+  --vert-vif-press:#0F5E40;
+  --or:#D9A02D;
+  --or-soft:#FCEBC2;
+  --brique:#B4432F;
+  --creme:#F6F2E7;
+  --encre:#1C2420;
+  --rule:#E7E2D3;
+  --rule-2:#DDD6C4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Public Sans',system-ui,sans-serif;font-size:14px;color:var(--encre);background:var(--creme);display:flex;height:100vh;overflow:hidden}
+#main::-webkit-scrollbar{width:10px}
+#main::-webkit-scrollbar-track{background:transparent}
+#main::-webkit-scrollbar-thumb{background:var(--rule-2);border-radius:6px}
+#main::-webkit-scrollbar-thumb:hover{background:#c7bda0}
+#sidebar{width:228px;min-width:228px;background:linear-gradient(175deg,var(--vert-tableau) 0%,var(--vert-tableau-2) 100%);display:flex;flex-direction:column;padding:0 0 16px;position:relative;overflow:hidden;transition:width .2s,min-width .2s}
+body.sidebar-collapsed #sidebar{width:0;min-width:0}
+#sidebar::before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background-image:radial-gradient(circle,rgba(246,242,231,0.32) 1.6px,transparent 1.9px);background-size:8px 18px;background-position:4px 12px}
+.brand-stripe{height:3px;display:flex;flex-shrink:0}
+.brand-stripe span{flex:1}
+.brand-stripe span:nth-child(1){background:var(--vert-vif)}
+.brand-stripe span:nth-child(2){background:var(--or)}
+.brand-stripe span:nth-child(3){background:var(--brique)}
+.logo{padding:18px 18px 16px;border-bottom:1px solid rgba(246,242,231,0.12);margin-bottom:8px;display:flex;align-items:center;gap:11px}
+.logo-emblem{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--or);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--or);flex-shrink:0;background:rgba(217,160,45,0.08)}
+.logo h1{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--creme);letter-spacing:0.2px}
+.logo p{font-size:10.5px;color:rgba(246,242,231,0.55);margin-top:2px;letter-spacing:0.3px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 14px;cursor:pointer;color:rgba(246,242,231,0.6);font-size:13px;transition:background 0.15s,color 0.15s;border:none;background:none;width:100%;text-align:left;border-left:3px solid transparent;font-family:'Public Sans',system-ui,sans-serif}
+.nav-item:hover{background:rgba(246,242,231,0.07);color:var(--creme)}
+.nav-item.active{background:rgba(217,160,45,0.14);color:var(--or);border-left-color:var(--or);font-weight:600}
+.nav-item i{font-size:16px;width:18px;color:inherit}
+#main{flex:1;overflow:auto;padding:24px;background:var(--creme)}
+.menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:4px;width:34px;height:34px;border-radius:8px;border:1px solid var(--rule-2);background:#fff;cursor:pointer;flex-shrink:0;padding:0;transition:all .15s}
+.menu-toggle:hover{border-color:var(--vert-vif);background:#eef6f1}
+.menu-toggle span{display:block;height:2px;width:16px;margin:0 auto;background:var(--vert-tableau);border-radius:2px;transition:transform .2s,opacity .2s}
+body.sidebar-collapsed .menu-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+body.sidebar-collapsed .menu-toggle span:nth-child(2){opacity:0}
+body.sidebar-collapsed .menu-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.page{display:none}.page.active{display:block}
+.page-header{margin-bottom:20px}
+.page-header h2{font-family:'Fraunces',serif;font-size:21px;font-weight:700;color:var(--encre);display:flex;align-items:center;gap:9px}
+.page-header h2::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--or);flex-shrink:0}
+.page-header p{font-size:13px;color:#867f70;margin-top:5px;margin-left:17px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:10px;padding:15px 16px;border:1px solid var(--rule);display:flex;align-items:center;gap:13px;box-shadow:0 1px 2px rgba(18,58,44,0.05);transition:transform .15s,box-shadow .15s}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(18,58,44,0.09)}
+.stat-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.stat-label{font-size:11.5px;color:#8a8474;margin-bottom:3px;letter-spacing:.2px}
+.stat-value{font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:var(--vert-tableau)}
+.card{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--vert-vif);border-radius:10px;padding:18px 18px 16px;margin-bottom:16px;box-shadow:0 1px 2px rgba(18,58,44,0.04)}
+.card-title{font-family:'Fraunces',serif;font-size:15px;font-weight:600;color:var(--vert-tableau);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #f0ece0;display:flex;align-items:center;justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:9px 10px;color:var(--vert-tableau);font-weight:700;font-size:10.5px;border-bottom:2px solid var(--or-soft);background:#fbf8f0;text-transform:uppercase;letter-spacing:.5px}
+td{padding:8px 10px;border-bottom:1px solid #f0ece0}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fbf8f0}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.2px}
+.badge-success{background:#dcfce7;color:#166534}
+.badge-danger{background:#fee2e2;color:#991b1b}
+.badge-accent{background:#E8F3EC;color:#157A53}
+.badge-warning{background:#fef9c3;color:#854d0e}
+.badge-gray{background:#f3f4f6;color:#374151}
+.badge-violet{background:#ede9fe;color:#6d28d9}
+.badge-pink{background:#fce7f3;color:#be185d}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:8px;font-size:13px;cursor:pointer;border:1px solid var(--rule-2);background:#fff;color:var(--encre);font-family:inherit;font-weight:500;transition:all .15s}
+.btn:hover{background:#faf7ee;border-color:#cfc6ac}
+.btn-primary{background:var(--vert-vif);color:#fff;border-color:var(--vert-vif);box-shadow:0 1px 3px rgba(21,122,83,.3)}
+.btn-primary:hover{background:var(--vert-vif-press);box-shadow:0 3px 10px rgba(21,122,83,.35)}
+.btn-success{background:#16a34a;color:#fff;border-color:#16a34a}
+.btn-success:hover{background:#15803d}
+.btn-danger{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.btn-sm{padding:4px 10px;font-size:12px}
+.input-row{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px}
+.field label{font-size:12px;color:#6b6456;font-weight:600}
+.field input,.field select{padding:8px 11px;border-radius:8px;border:1px solid var(--rule-2);background:#fff;color:var(--encre);font-size:13px;font-family:inherit}
+.field input:focus,.field select:focus{outline:none;border-color:var(--vert-vif);box-shadow:0 0 0 2px rgba(21,122,83,0.15)}
+.section-divider{height:1px;background:var(--rule);margin:16px 0}
+.merit-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece0}
+.merit-rank{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;font-family:'Fraunces',serif}
+.rank-1{background:#fef3d4;color:#8a5a09}
+.rank-2{background:#eef0ee;color:#475569}
+.rank-3{background:#f3e3d8;color:#9a4a23}
+.toolbar{display:flex;gap:10px;margin-bottom:16px;align-items:center;flex-wrap:wrap}
+.note-input{width:52px;padding:4px 6px;border-radius:4px;border:1px solid var(--rule-2);background:#fff;color:var(--encre);font-size:12px;text-align:center;font-family:'IBM Plex Mono',monospace}
+.note-input:focus{outline:none;border-color:var(--vert-vif)}
+.note-input:disabled{background:#fef3e2;color:#9a3412;opacity:0.7}
+.nc-toggle{font-size:9px;color:#bcb6a4;text-align:center;cursor:pointer;margin-top:2px;padding:1px 0;border-radius:3px;user-select:none;line-height:1.4}
+.nc-toggle:hover{color:#666;background:#f0ece0}
+.nc-toggle.active{color:#9a3412;background:#ffedd5;font-weight:700}
+.progress-bar{height:6px;background:#f0ece0;border-radius:3px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;border-radius:3px;background:var(--vert-vif);transition:width 0.3s}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(18,30,24,0.5);z-index:1000;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:26px 24px 24px;width:480px;max-width:90%;box-shadow:0 20px 60px rgba(18,58,44,0.25);position:relative;overflow:hidden}
+.modal::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--vert-vif),var(--or),var(--brique))}
+.modal h3{font-family:'Fraunces',serif;font-size:16px;font-weight:700;margin-bottom:16px;color:var(--vert-tableau)}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.absence-cell{width:30px;height:30px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:1px solid var(--rule-2);background:#fff;user-select:none;transition:all 0.1s}
+.abs-P{background:#dcfce7;color:#166534;border-color:#86efac}
+.abs-M{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.abs-A{background:#fef9c3;color:#854d0e;border-color:#fde047}
+.abs-J{background:#ffedd5;color:#9a3412;border-color:#fdba74}
+.upload-zone{border:2px dashed var(--rule-2);border-radius:10px;padding:18px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .15s;background:#fbf8f0}
+.upload-zone:hover{border-color:var(--vert-vif);background:#eef6f1}
+#fileInput,#importData{display:none}
+.eval-tabs{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.eval-tab{padding:7px 15px;border-radius:8px;font-size:12px;cursor:pointer;border:1px solid var(--rule-2);background:#fff;color:#7a7363;font-family:inherit;font-weight:600;transition:all .15s}
+.eval-tab:hover{border-color:var(--vert-vif);color:var(--vert-tableau)}
+.eval-tab.active{background:var(--vert-vif);color:#fff;border-color:var(--vert-vif);box-shadow:0 1px 4px rgba(21,122,83,.3)}
+.eleve-select{padding:8px 11px;border-radius:8px;border:1px solid var(--rule-2);background:#fff;color:var(--encre);font-size:13px;min-width:200px;font-family:inherit}
+.bulletin-box{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:30px 32px;max-width:680px;position:relative;box-shadow:0 1px 3px rgba(18,58,44,.06)}
+.bulletin-box::before{content:'';position:absolute;top:10px;left:10px;right:10px;bottom:10px;border:1px solid var(--or-soft);border-radius:2px;pointer-events:none}
+.bulletin-header{text-align:center;border-bottom:2px solid var(--vert-tableau);padding-bottom:18px;margin-bottom:18px}
+.bulletin-header h3{font-family:'Fraunces',serif;font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--vert-tableau)}
+.bulletin-header p{font-size:12px;color:#7a7363;margin-top:4px}
+.bul-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}
+.bul-table th{background:var(--creme);padding:8px 10px;font-size:10.5px;color:var(--vert-tableau);font-weight:700;border:1px solid var(--rule);text-transform:uppercase;letter-spacing:.4px}
+.bul-table td{padding:8px 10px;border:1px solid var(--rule)}
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.profil-card{background:#fff;border-radius:16px;border:1px solid var(--rule);border-top:4px solid var(--or);padding:24px;max-width:820px;box-shadow:0 1px 3px rgba(18,58,44,.05)}
+.profil-head{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.profil-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--vert-vif),var(--vert-tableau));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:22px;font-weight:700;flex-shrink:0;border:3px solid var(--or);box-shadow:0 2px 8px rgba(18,58,44,.18)}
+.profil-name{font-family:'Fraunces',serif;font-size:21px;font-weight:700;color:var(--vert-tableau)}
+.profil-meta{font-size:12px;color:#8a8474;margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hp-bar-wrap{margin-bottom:18px}
+.hp-bar-label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px;color:var(--vert-tableau)}
+.hp-bar{height:14px;background:#f0ece0;border-radius:7px;overflow:hidden;border:1px solid var(--rule-2)}
+.hp-bar-fill{height:100%;border-radius:7px;transition:width .4s}
+.profil-body{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.stat-row{display:grid;grid-template-columns:120px 1fr 38px;gap:10px;align-items:center;margin-bottom:9px;font-size:12px}
+.stat-bar{height:9px;background:#f0ece0;border-radius:5px;overflow:hidden}
+.stat-bar-fill{height:100%;border-radius:5px;transition:width .4s}
+.type-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:.2px;margin-bottom:8px}
+.save-banner{display:none;position:fixed;bottom:20px;right:20px;background:var(--vert-vif);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:500;box-shadow:0 4px 20px rgba(21,122,83,0.35);z-index:999;align-items:center;gap:8px}
+.save-banner.show{display:flex}
+@media print{
+  @page{size:A4;margin:12mm}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+  #sidebar,.save-banner,.topbar{display:none!important}
+  #main{padding:0!important;overflow:visible!important;background:#fff!important}
+  body{height:auto!important;overflow:visible!important;background:#fff!important}
+  .page{display:none!important}
+  .page.active{display:block!important}
+  .toolbar,.eval-tabs,.btn,.page-header,.stats-grid,.deux-col{display:none!important}
+  .bulletin-box{border:1px solid var(--rule)!important;box-shadow:none!important;max-width:100%!important;padding:24px;page-break-inside:avoid}
+  body:not(.printing-all) #bulletin-all-content{display:none!important}
+  body.printing-all #bulletin-content{display:none!important}
+  body.printing-all #bulletin-all-content{display:block!important}
+  .bulletin-page-break{page-break-after:always}
+  .bulletin-page-break:last-child{page-break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+  <div class="brand-stripe"><span></span><span></span><span></span></div>
+  <div class="logo">
+    <div class="logo-emblem"><i class="ti ti-feather"></i></div>
+    <div>
+      <h1>Classe CM1</h1>
+      <p id="sb-annee">2025-2026</p>
+    </div>
+  </div>
+  <button class="nav-item active" onclick="showPage('dashboard')" data-page="dashboard"><i class="ti ti-layout-dashboard"></i> Tableau de bord</button>
+  <button class="nav-item" onclick="showPage('eleves')" data-page="eleves"><i class="ti ti-users"></i> Élèves</button>
+  <button class="nav-item" onclick="showPage('notes')" data-page="notes"><i class="ti ti-pencil"></i> Notes</button>
+  <button class="nav-item" onclick="showPage('synthese')" data-page="synthese"><i class="ti ti-chart-bar"></i> Synthèse</button>
+  <button class="nav-item" onclick="showPage('registre')" data-page="registre"><i class="ti ti-calendar"></i> Registre d'appel</button>
+  <button class="nav-item" onclick="showPage('bulletins')" data-page="bulletins"><i class="ti ti-file-text"></i> Bulletins</button>
+  <button class="nav-item" onclick="showPage('passage')" data-page="passage"><i class="ti ti-door-exit"></i> État de passage</button>
+  <button class="nav-item" onclick="showPage('profil')" data-page="profil"><i class="ti ti-shield-star"></i> Stats Élève</button>
+  <button class="nav-item" onclick="showPage('parametres')" data-page="parametres"><i class="ti ti-settings"></i> Paramètres</button>
+</div>
+
+<div id="main">
+  <div class="topbar">
+    <button class="menu-toggle" id="menu-toggle-btn" onclick="toggleSidebar()" title="Afficher/masquer le menu" aria-label="Afficher/masquer le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-header">
+      <h2>Tableau de bord</h2>
+      <p id="db-subtitle">Vue d'ensemble de la classe</p>
+    </div>
+    <div class="stats-grid" id="stats-grid"></div>
+    <div class="deux-col">
+      <div class="card">
+        <div class="card-title">Tableau de mérite <span id="merit-eval-label" style="font-size:11px;color:#999;font-weight:400"></span></div>
+        <div id="merit-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Taux de réussite par évaluation</div>
+        <div id="eval-chart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉLÈVES -->
+  <div class="page" id="page-eleves">
+    <div class="page-header">
+      <h2>Gestion des élèves</h2>
+      <p>Importez depuis Excel ou ajoutez manuellement. Nombre d'élèves illimité.</p>
+    </div>
+    <div class="toolbar">
+      <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+        <i class="ti ti-file-spreadsheet" style="font-size:22px;color:var(--vert-vif)"></i>
+        <div>
+          <div style="font-size:13px;font-weight:600">Importer un fichier Excel</div>
+          <div style="font-size:11px;color:#888">.xlsx — colonnes: Nom, Prénoms, Sexe</div>
+        </div>
+      </div>
+      <input type="file" id="fileInput" accept=".xlsx,.xls" onchange="importExcel(this)">
+      <button class="btn btn-primary" onclick="openAddEleve()"><i class="ti ti-plus"></i> Ajouter un élève</button>
+      <span id="eleve-count" style="font-size:13px;color:#888;margin-left:auto"></span>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table>
+        <thead><tr><th style="width:36px">#</th><th>Nom</th><th>Prénoms</th><th>Sexe</th><th>Moy. générale</th><th>Rang</th><th style="width:110px">Actions</th></tr></thead>
+        <tbody id="eleves-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="page" id="page-notes">
+    <div class="page-header">
+      <h2>Saisie des notes</h2>
+      <p>Sélectionnez une évaluation puis saisissez les notes. Moyennes et rangs calculés automatiquement. Astuce : utilisez <strong>Entrée</strong> ou les flèches du clavier pour passer d'une note à l'autre sans la souris.</p>
+    </div>
+    <div class="toolbar">
+      <div class="eval-tabs" id="eval-tabs"></div>
+      <select class="eleve-select" id="notes-eleve-filter" onchange="renderNotesTable()" style="margin-left:auto">
+        <option value="">Tous les élèves</option>
+      </select>
+    </div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table><thead id="notes-thead"></thead><tbody id="notes-tbody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- SYNTHÈSE -->
+  <div class="page" id="page-synthese">
+    <div class="page-header">
+      <h2>Synthèse des évaluations</h2>
+      <p>Statistiques par matière, calculées automatiquement depuis les notes saisies. <strong>N.C.</strong> = élèves marqués non composants (exclus du calcul).</p>
+    </div>
+    <div class="toolbar" style="margin-bottom:10px">
+      <div class="eval-tabs" id="synth-tabs" style="margin-bottom:0"></div>
+      <button class="eval-tab" id="synth-global-btn" onclick="switchSynthGlobal()" style="margin-left:8px;font-weight:600">
+        <i class="ti ti-chart-bar" style="font-size:12px;vertical-align:-1px"></i> Vue globale
+      </button>
+    </div>
+    <div id="synth-stats-bar" style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap"></div>
+    <div class="card" style="padding:0;overflow:auto" id="synth-table-wrap">
+      <table>
+        <thead><tr>
+          <th>Matière</th><th>Inscrits</th><th>N.C.</th><th>Ont composé</th>
+          <th>Moy. classe</th><th>Seuil atteint</th><th>% Réussite</th><th>Statut</th>
+        </tr></thead>
+        <tbody id="synth-tbody"></tbody>
+      </table>
+    </div>
+    <div class="card" id="synth-global-wrap" style="display:none;padding:0;overflow:auto">
+      <table>
+        <thead id="synth-global-thead"></thead>
+        <tbody id="synth-global-tbody"></tbody>
+        <tfoot id="synth-global-tfoot"></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- REGISTRE -->
+  <div class="page" id="page-registre">
+    <div class="page-header">
+      <h2>Registre d'appel</h2>
+      <p>Cliquez sur une case pour changer le statut — <strong>P</strong> Présent · <strong>M</strong> Absent matin · <strong>A</strong> Absent après-midi · <strong>J</strong> Absent journée</p>
+    </div>
+    <div class="toolbar">
+      <div class="eval-tabs" id="reg-mois-tabs" style="margin-bottom:0"></div>
+      <button class="eval-tab" id="reg-annuel-btn" onclick="switchRegAnnuel()" style="margin-left:8px;font-weight:600">
+        <i class="ti ti-calendar-stats" style="font-size:12px;vertical-align:-1px"></i> Bilan annuel
+      </button>
+      <div class="field" style="flex:0 0 auto;margin-left:auto" id="reg-jours-field">
+        <label>Jours de classe ce mois</label>
+        <input type="number" id="reg-jours" value="22" min="1" max="31" style="width:90px" onchange="onRegJoursChange()">
+      </div>
+    </div>
+    <div id="reg-stats-bar" style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap"></div>
+    <div style="display:flex;gap:16px;margin-bottom:10px;font-size:11px;color:#867f70;flex-wrap:wrap" id="reg-legend">
+      <span><span class="absence-cell abs-P" style="width:18px;height:18px;font-size:9px;display:inline-flex;vertical-align:-4px;margin-right:4px">P</span>Présent</span>
+      <span><span class="absence-cell abs-M" style="width:18px;height:18px;font-size:9px;display:inline-flex;vertical-align:-4px;margin-right:4px">M</span>Absent matin</span>
+      <span><span class="absence-cell abs-A" style="width:18px;height:18px;font-size:9px;display:inline-flex;vertical-align:-4px;margin-right:4px">A</span>Absent après-midi</span>
+      <span><span class="absence-cell abs-J" style="width:18px;height:18px;font-size:9px;display:inline-flex;vertical-align:-4px;margin-right:4px">J</span>Absent journée</span>
+    </div>
+    <div class="card" id="reg-table-wrap" style="padding:0;overflow:auto">
+      <table id="reg-table" style="font-size:12px;white-space:nowrap;border-collapse:collapse"></table>
+    </div>
+    <div class="card" id="reg-annuel-wrap" style="display:none;padding:0;overflow:auto">
+      <table id="reg-annuel-table" style="font-size:12px;border-collapse:collapse"></table>
+    </div>
+  </div>
+
+  <!-- BULLETINS -->
+  <div class="page" id="page-bulletins">
+    <div class="page-header">
+      <h2>Bulletins de notes</h2>
+      <p>Généré automatiquement depuis les notes saisies — moyenne, rang, mention et assiduité. Prêt à imprimer.</p>
+    </div>
+    <div class="toolbar">
+      <div class="field" style="flex:0 0 auto;min-width:240px">
+        <label>Élève</label>
+        <select class="eleve-select" id="bul-eleve" onchange="renderBulletin()"></select>
+      </div>
+      <div class="field" style="flex:0 0 auto">
+        <label>Évaluation</label>
+        <select class="eleve-select" id="bul-eval" onchange="renderBulletin()"></select>
+      </div>
+      <button class="btn" onclick="window.print()" style="margin-top:auto"><i class="ti ti-printer"></i> Imprimer ce bulletin</button>
+      <button class="btn btn-primary" onclick="printAllBulletins()" style="margin-top:auto"><i class="ti ti-printer"></i> Imprimer tous les bulletins</button>
+    </div>
+    <div id="bulletin-content"></div>
+    <div id="bulletin-all-content" style="display:none"></div>
+  </div>
+
+  <!-- ÉTAT DE PASSAGE -->
+  <div class="page" id="page-passage">
+    <div class="page-header">
+      <h2>État de passage</h2>
+      <p>Bilan de fin d'année par élève : moyenne annuelle, rang et décision (admis ou abandon). Calculé automatiquement depuis les notes saisies.</p>
+    </div>
+    <div class="toolbar">
+      <div class="eval-tabs" id="passage-tabs"></div>
+      <button class="btn" onclick="window.print()" style="margin-left:auto"><i class="ti ti-printer"></i> Imprimer cette liste</button>
+    </div>
+    <div class="card">
+      <div id="passage-content"></div>
+    </div>
+  </div>
+
+  <!-- STATS ÉLÈVE -->
+  <div class="page" id="page-profil">
+    <div class="page-header">
+      <h2>Stats Élève</h2>
+      <p>La fiche de chaque élève façon carte de stats : point fort, point à renforcer, et toutes les matières en un coup d'œil.</p>
+    </div>
+    <div class="toolbar">
+      <div class="field" style="flex:0 0 auto;min-width:240px">
+        <label>Élève</label>
+        <select class="eleve-select" id="profil-eleve" onchange="renderProfilCard()"></select>
+      </div>
+      <button class="btn" onclick="window.print()" style="margin-top:auto;margin-left:auto"><i class="ti ti-printer"></i> Imprimer cette fiche</button>
+    </div>
+    <div id="profil-content"></div>
+  </div>
+
+  <!-- PARAMÈTRES -->
+  <div class="page" id="page-parametres">
+    <div class="page-header">
+      <h2>Paramètres</h2>
+      <p>Informations de l'école — apparaissent sur tous les documents imprimés.</p>
+    </div>
+
+    <div id="param-summary-bar" style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap"></div>
+
+    <div class="deux-col" style="align-items:start">
+      <div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-school" style="color:var(--vert-vif)"></i>&nbsp; Établissement</div>
+          <div class="input-row">
+            <div class="field"><label>Nom de l'école</label><input type="text" id="p-ecole" oninput="saveParams()"></div>
+          </div>
+          <div class="input-row">
+            <div class="field"><label>Année scolaire</label><input type="text" id="p-annee" oninput="saveParams()" placeholder="Ex: 2025-2026"></div>
+            <div class="field"><label>Classe</label><input type="text" id="p-classe" oninput="saveParams()" placeholder="Ex: CM1"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><i class="ti ti-users" style="color:var(--vert-vif)"></i>&nbsp; Responsables</div>
+          <div class="input-row">
+            <div class="field"><label>Nom de l'enseignant(e)</label><input type="text" id="p-enseignant" oninput="saveParams()"></div>
+          </div>
+          <div class="input-row">
+            <div class="field"><label>Nom du Directeur / de la Directrice</label><input type="text" id="p-directeur" oninput="saveParams()"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><i class="ti ti-target-arrow" style="color:var(--vert-vif)"></i>&nbsp; Critères de réussite</div>
+          <div class="input-row">
+            <div class="field">
+              <label>Seuil de réussite (sur 20)</label>
+              <input type="number" id="p-seuil" min="1" max="20" step="0.5" oninput="saveParams()">
+            </div>
+            <div class="field">
+              <label>Matières min. à valider</label>
+              <input type="number" id="p-matieres-min" min="1" max="10" oninput="saveParams()">
+            </div>
+          </div>
+          <p style="font-size:11.5px;color:#867f70;margin-top:2px">Le seuil s'applique partout dans l'app : Notes, Synthèse et Bulletins se recalculent automatiquement dès que vous le changez ici.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="background:#fdf8ee;border-color:#f0e6cc">
+          <div class="card-title"><i class="ti ti-device-floppy" style="color:var(--or)"></i>&nbsp; Sauvegarde du fichier</div>
+          <p style="font-size:12.5px;color:#5a5346;line-height:1.5;margin-bottom:12px">
+            Cliquez sur <strong>« Sauvegarder le fichier »</strong> pour télécharger une nouvelle version du fichier HTML avec toutes vos données intégrées dedans. Remplacez l'ancien fichier par le nouveau pour ne rien perdre.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-success" onclick="saveToFile()"><i class="ti ti-download"></i> Sauvegarder le fichier</button>
+            <button class="btn" onclick="document.getElementById('importData').click()"><i class="ti ti-upload"></i> Charger une sauvegarde (.html)</button>
+            <input type="file" id="importData" accept=".html" onchange="loadFromFile(this)">
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><i class="ti ti-file-export"></i>&nbsp; Export / Import (JSON)</div>
+          <p style="font-size:12.5px;color:#867f70;line-height:1.5;margin-bottom:12px">
+            Format alternatif léger, utile pour un transfert rapide entre deux postes ou un envoi par e-mail.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="exportDataJSON()"><i class="ti ti-file-download"></i> Exporter en .json</button>
+            <button class="btn" onclick="document.getElementById('importDataJSON').click()"><i class="ti ti-file-upload"></i> Importer un .json</button>
+            <input type="file" id="importDataJSON" accept=".json" style="display:none" onchange="loadFromJSON(this)">
+          </div>
+        </div>
+
+        <div class="card" style="border-color:#f3c9bd">
+          <div class="card-title" style="color:#9a3a26"><i class="ti ti-alert-triangle"></i>&nbsp; Zone sensible</div>
+          <p style="font-size:12.5px;color:#867f70;line-height:1.5;margin-bottom:12px">Ces actions sont irréversibles. Pensez à sauvegarder le fichier avant.</p>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+            <button class="btn btn-danger" onclick="resetNotesOnly()"><i class="ti ti-eraser"></i> Effacer toutes les notes</button>
+            <button class="btn btn-danger" onclick="resetAbsencesOnly()"><i class="ti ti-calendar-off"></i> Effacer le registre d'appel</button>
+            <button class="btn btn-danger" onclick="resetAll()"><i class="ti ti-trash"></i> Tout effacer (élèves, notes, absences)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bannière de sauvegarde -->
+<div class="save-banner" id="save-banner">
+  <i class="ti ti-alert-circle"></i>
+  Modifications non sauvegardées —
+  <button onclick="saveToFile()" style="background:#fff;color:var(--vert-vif);border:none;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;margin-left:4px">Sauvegarder maintenant</button>
+</div>
+
+<!-- MODAL ÉLÈVE -->
+<div class="modal-overlay" id="modal-eleve">
+  <div class="modal">
+    <h3 id="modal-title">Ajouter un élève</h3>
+    <input type="hidden" id="edit-id">
+    <div class="input-row">
+      <div class="field"><label>Nom</label><input type="text" id="e-nom" placeholder="Ex: BIZO"></div>
+      <div class="field"><label>Prénoms</label><input type="text" id="e-prenoms" placeholder="Ex: Houmaïra"></div>
+    </div>
+    <div class="input-row">
+      <div class="field" style="max-width:160px">
+        <label>Sexe</label>
+        <select id="e-sexe"><option value="F">Fille (F)</option><option value="M">Garçon (M)</option></select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Annuler</button>
+      <button class="btn btn-primary" onclick="saveEleve()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+// ============================================================
+// DONNÉES INTÉGRÉES — NE PAS MODIFIER MANUELLEMENT
+// ============================================================
+const DATA_START = '/*DATA_START*/';
+const DATA_END = '/*DATA_END*/';
+var SAVED_DATA = /*DATA_START*/null/*DATA_END*/;
+// ============================================================
+
+const MATIERES=['Compréhension écrit','Expression écrite','Dictée','Mathématiques','ES','Anglais','EST','Poésie/Chant','Dessin','EPS'];
+const EVALS=['Eval 1','Eval 2','Eval 3','Eval 4','Eval 5','Certificative'];
+
+let state={
+  params:{ecole:'ÉCOLE PRIMAIRE PUBLIQUE FIDJROSSÈ CENTRE/C',annee:'2025-2026',classe:'CM1',enseignant:'ADJOU Gilles José',directeur:'TAHIROU IBRAHIME Aissatou',seuil:10,matieresMin:7},
+  eleves:[],notes:{},absences:{},currentEval:0,currentSynthEval:0,currentPassageTab:0
+};
+
+let hasUnsavedChanges=false;
+
+function loadState(){
+  if(SAVED_DATA){
+    try{state={...state,...SAVED_DATA};}catch(e){}
+  }
+}
+
+function markUnsaved(){
+  hasUnsavedChanges=true;
+  document.getElementById('save-banner').classList.add('show');
+  const summaryBar=document.getElementById('param-summary-bar');
+  if(summaryBar&&document.getElementById('page-parametres').classList.contains('active'))renderParamSummary();
+}
+
+function saveToFile(){
+  // Génère un nouveau fichier HTML avec les données intégrées
+  const jsonData=JSON.stringify(state);
+  // Lit le source HTML actuel et remplace les données
+  const html=document.documentElement.outerHTML;
+  // Remplace le bloc de données
+  const newHtml=html.replace(
+    /\/\*DATA_START\*\/[\s\S]*?\/\*DATA_END\*\//,
+    '/*DATA_START*/'+jsonData+'/*DATA_END*/'
+  );
+  const blob=new Blob([newHtml],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='CM1_App.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  hasUnsavedChanges=false;
+  document.getElementById('save-banner').classList.remove('show');
+  if(document.getElementById('page-parametres').classList.contains('active'))renderParamSummary();
+  // Feedback visuel
+  const btn=document.querySelector('.btn-success');
+  if(btn){const orig=btn.innerHTML;btn.innerHTML='<i class="ti ti-check"></i> Sauvegardé !';setTimeout(()=>{btn.innerHTML=orig;},2000);}
+}
+
+function loadFromFile(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const html=e.target.result;
+      const match=html.match(/\/\*DATA_START\*\/([\s\S]*?)\/\*DATA_END\*\//);
+      if(match&&match[1]&&match[1].trim()!=='null'){
+        const data=JSON.parse(match[1]);
+        state={...state,...data};
+        showPage('dashboard');
+        alert('Données chargées avec succès !');
+      } else {
+        alert('Ce fichier ne contient pas de données sauvegardées.');
+      }
+    }catch(err){alert('Erreur : fichier invalide.');}
+  };
+  reader.readAsText(file,'UTF-8');
+  input.value='';
+}
+
+function uid(){return Date.now()+'_'+Math.random().toString(36).slice(2,7);}
+
+function toggleSidebar(){
+  document.body.classList.toggle('sidebar-collapsed');
+}
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelector('[data-page="'+p+'"]').classList.add('active');
+  if(p==='dashboard')renderDashboard();
+  if(p==='eleves')renderEleves();
+  if(p==='notes')renderNotesPage();
+  if(p==='synthese')renderSynthesePage();
+  if(p==='registre')renderRegistre();
+  if(p==='bulletins')renderBulletinsPage();
+  if(p==='passage')renderPassagePage();
+  if(p==='profil')renderProfilPage();
+  if(p==='parametres')renderParams();
+}
+
+function mention(m){
+  if(m===null||m===undefined)return{label:'-',bg:'#f3f4f6',fg:'#374151'};
+  if(m>=16)return{label:'Excellent',bg:'#DCEEE3',fg:'#0F5E40'};
+  if(m>=14)return{label:'Très Bien',bg:'#E8F3EC',fg:'#157A53'};
+  if(m>=12)return{label:'Bien',bg:'#FCEBC2',fg:'#8a5a09'};
+  if(m>=10)return{label:'Passable',bg:'#FBE3C8',fg:'#9a4a23'};
+  return{label:'Insuffisant',bg:'#F7DAD3',fg:'#8a2e1d'};
+}
+function getNote(elId,evalIdx,matiere){
+  const v=((state.notes[elId]||{})[evalIdx]||{})[matiere];
+  if(v===undefined||v===null||v==='')return null;
+  const n=parseFloat(v);
+  return isNaN(n)?null:n;
+}
+function calcMoy(elId,evalIdx){
+  const vals=MATIERES.map(m=>getNote(elId,evalIdx,m)).filter(v=>v!==null);
+  return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
+}
+function calcMoyGen(elId){
+  let t=0,c=0;[0,1,2,3,4,5].forEach(ei=>{const m=calcMoy(elId,ei);if(m!==null){t+=m;c++;}});
+  return c?t/c:null;
+}
+function calcRangs(evalIdx){
+  const m=state.eleves.map(el=>{const v=calcMoy(el.id,evalIdx);return{id:el.id,moy:v};}).filter(x=>x.moy!==null).sort((a,b)=>b.moy-a.moy);
+  const r={};m.forEach((x,i)=>r[x.id]=i+1);return r;
+}
+function calcRangGen(){
+  const m=state.eleves.map(el=>{const v=calcMoyGen(el.id);return{id:el.id,moy:v};}).filter(x=>x.moy!==null).sort((a,b)=>b.moy-a.moy);
+  const r={};m.forEach((x,i)=>r[x.id]=i+1);return r;
+}
+function seuilAtteint(elId,evalIdx){const m=calcMoy(elId,evalIdx);return m!==null&&m>=state.params.seuil;}
+
+function hasComposeAny(elId){
+  return EVALS.some((_,ei)=>MATIERES.some(m=>getNote(elId,ei,m)!==null));
+}
+function passageStatut(elId){
+  return hasComposeAny(elId)?'Passe':'Abandon';
+}
+function renderPassagePage(){
+  document.getElementById('passage-tabs').innerHTML=['Tableau général','Élèves admis','Élèves en abandon'].map((t,i)=>`<button class="eval-tab${state.currentPassageTab===i?' active':''}" onclick="switchPassageTab(${i})">${t}</button>`).join('');
+  renderPassageContent();
+}
+function switchPassageTab(i){state.currentPassageTab=i;renderPassageContent();document.querySelectorAll('#passage-tabs .eval-tab').forEach((b,idx)=>b.classList.toggle('active',idx===i));}
+function renderPassageContent(){
+  const tab=state.currentPassageTab;
+  const ranks=calcRangGen();
+  const container=document.getElementById('passage-content');
+  if(!state.eleves.length){container.innerHTML='<p style="text-align:center;color:#888;padding:32px">Aucun élève. Importez un fichier Excel ou ajoutez manuellement.</p>';return;}
+  const rows=state.eleves.map((el,i)=>{
+    const moy=calcMoyGen(el.id);
+    return{el,i,moy,rang:ranks[el.id],statut:passageStatut(el.id)};
+  });
+  if(tab===0){
+    container.innerHTML=`<div style="overflow-x:auto"><table>
+      <thead><tr><th>N°</th><th>Nom &amp; Prénoms</th><th>Sexe</th>${EVALS.map(ev=>`<th>${ev}</th>`).join('')}<th>Moy. annuelle</th><th>Rang</th><th>Statut</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr>
+        <td style="color:#888">${r.i+1}</td>
+        <td style="font-weight:600;white-space:nowrap">${r.el.nom} ${r.el.prenoms}</td>
+        <td><span class="badge ${r.el.sexe==='F'?'badge-pink':'badge-violet'}">${r.el.sexe}</span></td>
+        ${EVALS.map((_,ei)=>{const m=calcMoy(r.el.id,ei);return`<td style="text-align:center">${m!==null?m.toFixed(2):'-'}</td>`;}).join('')}
+        <td style="text-align:center;font-weight:700">${r.moy!==null?r.moy.toFixed(2):'-'}</td>
+        <td style="text-align:center">${r.rang?r.rang+'e/'+state.eleves.length:'-'}</td>
+        <td><span class="badge ${r.statut==='Passe'?'badge-success':'badge-danger'}">${r.statut}</span></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  }else if(tab===1){
+    const admis=rows.filter(r=>r.statut==='Passe').sort((a,b)=>(b.moy!==null?b.moy:-1)-(a.moy!==null?a.moy:-1));
+    container.innerHTML=`<table>
+      <thead><tr><th>N°</th><th>Nom &amp; Prénoms</th><th>Sexe</th><th>Moyenne annuelle</th><th>Rang</th><th>Observations</th></tr></thead>
+      <tbody>${admis.length?admis.map((r,idx)=>`<tr>
+        <td style="color:#888">${idx+1}</td>
+        <td style="font-weight:600">${r.el.nom} ${r.el.prenoms}</td>
+        <td><span class="badge ${r.el.sexe==='F'?'badge-pink':'badge-violet'}">${r.el.sexe}</span></td>
+        <td style="text-align:center;font-weight:700">${r.moy!==null?r.moy.toFixed(2):'-'}</td>
+        <td style="text-align:center">${r.rang?r.rang+'e/'+state.eleves.length:'-'}</td>
+        <td><span class="badge badge-success">Passe</span></td>
+      </tr>`).join(''):`<tr><td colspan="6" style="text-align:center;color:#888;padding:24px">Aucun élève admis pour l'instant.</td></tr>`}</tbody>
+    </table>`;
+  }else{
+    const abandons=rows.filter(r=>r.statut==='Abandon');
+    container.innerHTML=`<table>
+      <thead><tr><th>N°</th><th>Nom &amp; Prénoms</th><th>Sexe</th><th>Observations</th></tr></thead>
+      <tbody>${abandons.length?abandons.map((r,idx)=>`<tr>
+        <td style="color:#888">${idx+1}</td>
+        <td style="font-weight:600">${r.el.nom} ${r.el.prenoms}</td>
+        <td><span class="badge ${r.el.sexe==='F'?'badge-pink':'badge-violet'}">${r.el.sexe}</span></td>
+        <td><span class="badge badge-danger">Abandon</span></td>
+      </tr>`).join(''):`<tr><td colspan="4" style="text-align:center;color:#888;padding:24px">Aucun élève en abandon.</td></tr>`}</tbody>
+    </table>`;
+  }
+}
+
+function matiereMoyGen(elId,matiere){
+  let t=0,c=0;
+  EVALS.forEach((_,ei)=>{const v=getNote(elId,ei,matiere);if(v!==null){t+=v;c++;}});
+  return c?t/c:null;
+}
+function statColor(v){
+  if(v===null||v===undefined)return'#d1d5db';
+  if(v>=14)return'#16a34a';
+  if(v>=10)return'#d9a02d';
+  return'#b4432f';
+}
+function buildRadarSVG(stats){
+  const N=stats.length;if(!N)return'';
+  const cx=140,cy=140,maxR=98;
+  const angle=i=>(Math.PI*2*i/N)-Math.PI/2;
+  const pt=(i,r)=>[cx+r*Math.cos(angle(i)),cy+r*Math.sin(angle(i))];
+  let rings='';
+  [0.25,0.5,0.75,1].forEach(f=>{
+    const pts=stats.map((_,i)=>pt(i,maxR*f).join(',')).join(' ');
+    rings+=`<polygon points="${pts}" fill="none" stroke="#e5e5e0" stroke-width="1"/>`;
+  });
+  let axes='';
+  stats.forEach((s,i)=>{const[x,y]=pt(i,maxR);axes+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e5e5e0" stroke-width="1"/>`;});
+  const dataPts=stats.map((s,i)=>pt(i,maxR*Math.min(1,(s.v||0)/20)).join(',')).join(' ');
+  let labels='';
+  stats.forEach((s,i)=>{
+    const[x,y]=pt(i,maxR+20);
+    const c=Math.cos(angle(i));
+    const anchor=Math.abs(c)<0.25?'middle':(c>0?'start':'end');
+    labels+=`<text x="${x}" y="${y}" font-size="9" fill="#666" text-anchor="${anchor}" dominant-baseline="middle">${s.m}</text>`;
+  });
+  return`<svg viewBox="0 0 280 280" width="100%" height="280" style="max-width:280px">${rings}${axes}<polygon points="${dataPts}" fill="rgba(21,122,83,0.25)" stroke="#157a53" stroke-width="2"/>${stats.map((s,i)=>{const[x,y]=pt(i,maxR*Math.min(1,(s.v||0)/20));return`<circle cx="${x}" cy="${y}" r="3" fill="#157a53"/>`;}).join('')}${labels}</svg>`;
+}
+function renderProfilPage(){
+  const sel=document.getElementById('profil-eleve');
+  const cur=sel.value;
+  sel.innerHTML=state.eleves.map(e=>`<option value="${e.id}">${e.nom} ${e.prenoms}</option>`).join('');
+  if(cur&&state.eleves.some(e=>e.id===cur))sel.value=cur;
+  renderProfilCard();
+}
+function renderProfilCard(){
+  const container=document.getElementById('profil-content');
+  if(!state.eleves.length){container.innerHTML='<p style="text-align:center;color:#888;padding:32px">Aucun élève. Importez un fichier Excel ou ajoutez manuellement.</p>';return;}
+  const sel=document.getElementById('profil-eleve');
+  const id=sel.value||state.eleves[0].id;
+  const el=state.eleves.find(e=>e.id===id);
+  if(!el)return;
+  const ranks=calcRangGen();
+  const moyGen=calcMoyGen(el.id);
+  const rang=ranks[el.id];
+  const stats=MATIERES.map(m=>({m,v:matiereMoyGen(el.id,m)}));
+  const valid=stats.filter(s=>s.v!==null);
+  const best=valid.length?valid.reduce((a,b)=>b.v>a.v?b:a):null;
+  const worst=valid.length?valid.reduce((a,b)=>b.v<a.v?b:a):null;
+  const mt=mention(moyGen);
+  const initials=((el.nom[0]||'')+(el.prenoms[0]||'')).toUpperCase();
+  container.innerHTML=`<div class="profil-card">
+    <div class="profil-head">
+      <div class="profil-avatar">${initials}</div>
+      <div style="flex:1">
+        <div class="profil-name">${el.nom} ${el.prenoms}</div>
+        <div class="profil-meta">
+          <span class="badge ${el.sexe==='F'?'badge-pink':'badge-violet'}">${el.sexe==='F'?'Fille':'Garçon'}</span>
+          <span class="badge badge-gray">Rang ${rang?rang+'e/'+state.eleves.length:'-'}</span>
+          <span class="badge" style="background:${mt.bg};color:${mt.fg}">${mt.label}</span>
+        </div>
+      </div>
+    </div>
+    <div class="hp-bar-wrap">
+      <div class="hp-bar-label"><span>Moyenne générale</span><span>${moyGen!==null?moyGen.toFixed(2):'-'}/20</span></div>
+      <div class="hp-bar"><div class="hp-bar-fill" style="width:${moyGen!==null?Math.min(100,moyGen/20*100):0}%;background:${statColor(moyGen)}"></div></div>
+    </div>
+    <div class="profil-body">
+      <div style="flex:1;min-width:260px">
+        ${best?`<div class="type-badge" style="background:#dcfce7;color:#166534"><i class="ti ti-trophy"></i> Point fort : ${best.m} (${best.v.toFixed(1)}/20)</div>`:''}
+        ${worst?`<div class="type-badge" style="background:#fee2e2;color:#991b1b;margin-left:8px"><i class="ti ti-alert-triangle"></i> À renforcer : ${worst.m} (${worst.v.toFixed(1)}/20)</div>`:''}
+        <div style="margin-top:10px">
+          ${stats.map(s=>`<div class="stat-row">
+            <span style="color:#666">${s.m}</span>
+            <div class="stat-bar"><div class="stat-bar-fill" style="width:${s.v!==null?Math.min(100,s.v/20*100):0}%;background:${statColor(s.v)}"></div></div>
+            <span style="text-align:right;font-weight:600">${s.v!==null?s.v.toFixed(1):'-'}</span>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div style="width:280px;flex-shrink:0;display:flex;justify-content:center">${buildRadarSVG(stats)}</div>
+    </div>
+  </div>`;
+}
+
+function renderDashboard(){
+  const total=state.eleves.length,garcons=state.eleves.filter(e=>e.sexe==='M').length;
+  document.getElementById('db-subtitle').textContent=state.params.ecole+' — '+state.params.annee;
+  document.getElementById('sb-annee').textContent=state.params.annee;
+  document.getElementById('stats-grid').innerHTML=`
+    <div class="stat-card"><div class="stat-icon" style="background:#FCEBC2;color:#8a5a09"><i class="ti ti-users"></i></div><div><div class="stat-label">Total élèves</div><div class="stat-value">${total}</div></div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#ede9fe;color:#6d28d9"><i class="ti ti-mars"></i></div><div><div class="stat-label">Garçons</div><div class="stat-value">${garcons}</div></div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#fce7f3;color:#be185d"><i class="ti ti-venus"></i></div><div><div class="stat-label">Filles</div><div class="stat-value">${total-garcons}</div></div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#fef9c3;color:#854d0e"><i class="ti ti-target-arrow"></i></div><div><div class="stat-label">Seuil de réussite</div><div class="stat-value">${state.params.seuil}/20</div></div></div>`;
+  const reussiteEval=EVALS.map((ev,i)=>{
+    const compose=state.eleves.filter(el=>MATIERES.some(m=>getNote(el.id,i,m)!==null)).length;
+    const reussi=state.eleves.filter(el=>seuilAtteint(el.id,i)).length;
+    return{ev,compose,reussi,i};
+  });
+  const lastEval=reussiteEval.filter(r=>r.compose>0);
+  const bestEval=lastEval.length?lastEval[lastEval.length-1]:null;
+  if(bestEval){
+    document.getElementById('merit-eval-label').textContent='— '+bestEval.ev;
+    const ranks=calcRangs(bestEval.i);
+    const top3=Object.entries(ranks).sort((a,b)=>a[1]-b[1]).slice(0,3);
+    document.getElementById('merit-list').innerHTML=top3.map(([id,rank])=>{
+      const el=state.eleves.find(e=>e.id===id);if(!el)return'';
+      const moy=calcMoy(id,bestEval.i);
+      const c=rank===1?'rank-1':rank===2?'rank-2':'rank-3';
+      const bc=rank===1?'badge-warning':rank===2?'badge-accent':'badge-success';
+      return`<div class="merit-row"><div class="merit-rank ${c}">${rank}</div><div style="flex:1"><div style="font-size:13px;font-weight:600">${el.nom} ${el.prenoms}</div><div style="font-size:11px;color:#888">${moy?moy.toFixed(2):'-'}/20</div></div><span class="badge ${bc}">${el.sexe==='F'?'Fille':'Garçon'}</span></div>`;
+    }).join('')||'<p style="color:#888;font-size:12px">Aucune donnée.</p>';
+  } else {
+    document.getElementById('merit-eval-label').textContent='';
+    document.getElementById('merit-list').innerHTML='<p style="color:#888;font-size:12px">Saisissez des notes pour voir le tableau de mérite.</p>';
+  }
+  document.getElementById('eval-chart').innerHTML=reussiteEval.map(r=>{
+    const pct=r.compose>0?Math.round(r.reussi/r.compose*100):0;
+    const color=pct>=70?'#157A53':pct>=40?'#D9A02D':'#B4432F';
+    return`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px"><span style="font-weight:500">${r.ev}</span><span style="color:#888">${r.reussi}/${r.compose} · ${pct}%</span></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div></div>`;
+  }).join('');
+}
+
+function renderEleves(){
+  const ranksGen=calcRangGen();
+  document.getElementById('eleve-count').textContent=state.eleves.length+' élève(s) inscrit(s)';
+  if(!state.eleves.length){
+    document.getElementById('eleves-tbody').innerHTML='<tr><td colspan="7" style="text-align:center;color:#888;padding:32px">Aucun élève. Importez un fichier Excel ou ajoutez manuellement.</td></tr>';return;
+  }
+  document.getElementById('eleves-tbody').innerHTML=state.eleves.map((el,i)=>{
+    const moy=calcMoyGen(el.id),rang=ranksGen[el.id];
+    return`<tr>
+      <td style="color:#888">${i+1}</td>
+      <td><strong style="font-weight:600">${el.nom}</strong></td>
+      <td>${el.prenoms}</td>
+      <td><span class="badge ${el.sexe==='F'?'badge-pink':'badge-violet'}">${el.sexe}</span></td>
+      <td style="font-weight:500">${moy?moy.toFixed(2):'-'}</td>
+      <td>${rang?rang+'e sur '+state.eleves.length:'-'}</td>
+      <td>
+        <button class="btn btn-sm" onclick="editEleve('${el.id}')"><i class="ti ti-edit"></i></button>
+        <button class="btn btn-sm btn-danger" onclick="deleteEleve('${el.id}')"><i class="ti ti-trash"></i></button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function renderNotesPage(){
+  const filterSel=document.getElementById('notes-eleve-filter');
+  const currentFilter=filterSel?filterSel.value:'';
+  document.getElementById('eval-tabs').innerHTML=EVALS.map((ev,i)=>`<button class="eval-tab${state.currentEval===i?' active':''}" onclick="switchEval(${i})">${ev}</button>`).join('');
+  const sel=document.getElementById('notes-eleve-filter');
+  sel.innerHTML='<option value="">Tous les élèves</option>'+state.eleves.map(e=>`<option value="${e.id}">${e.nom} ${e.prenoms}</option>`).join('');
+  sel.value=currentFilter;
+  renderNotesTable();
+}
+function switchEval(i){state.currentEval=i;renderNotesPage();}
+
+function renderNotesTable(){
+  const ei=state.currentEval;
+  const filter=document.getElementById('notes-eleve-filter').value;
+  const eleves=filter?state.eleves.filter(e=>e.id===filter):state.eleves;
+  document.getElementById('notes-thead').innerHTML=`<tr><th>Élève</th>${MATIERES.map(m=>`<th style="white-space:nowrap;min-width:90px">${m}</th>`).join('')}<th>Moy./20</th><th>Seuil</th></tr>`;
+  if(!eleves.length){document.getElementById('notes-tbody').innerHTML=`<tr><td colspan="${MATIERES.length+3}" style="text-align:center;color:#888;padding:24px">Aucun élève.</td></tr>`;return;}
+  document.getElementById('notes-tbody').innerHTML=eleves.map((el,ri)=>{
+    const notes=((state.notes[el.id]||{})[ei])||{};
+    const cells=MATIERES.map((m,ci)=>{
+      const raw=notes[m];
+      const isNC=raw==='NC';
+      const dispVal=isNC?'':(raw!==undefined?raw:'');
+      return`<td style="text-align:center"><input id="ni-${ri}-${ci}" class="note-input" type="number" min="0" max="20" step="0.5" value="${dispVal}" placeholder="—" ${isNC?'disabled':''} onchange="saveNote('${el.id}',${ei},'${m}',this.value,this)" onkeydown="handleNoteKeydown(event,${ri},${ci})"><div class="nc-toggle${isNC?' active':''}" onclick="toggleNC('${el.id}',${ei},'${m}')" title="Marquer/Démarquer comme non composé">${isNC?'N.C.':'n.c.'}</div></td>`;
+    }).join('');
+    const moy=calcMoy(el.id,ei),atteint=seuilAtteint(el.id,ei);
+    return`<tr><td style="white-space:nowrap;font-weight:600">${el.nom} ${el.prenoms}</td>${cells}<td style="font-weight:600" id="moy-${el.id}-${ei}">${moy?moy.toFixed(2):'-'}</td><td id="seuil-${el.id}-${ei}"><span class="badge ${moy?(atteint?'badge-success':'badge-danger'):'badge-gray'}">${moy?(atteint?'Oui':'Non'):'-'}</span></td></tr>`;
+  }).join('');
+}
+
+function toggleNC(elId,evalIdx,matiere){
+  if(!state.notes[elId])state.notes[elId]={};
+  if(!state.notes[elId][evalIdx])state.notes[elId][evalIdx]={};
+  const cur=state.notes[elId][evalIdx][matiere];
+  if(cur==='NC'){delete state.notes[elId][evalIdx][matiere];}
+  else{state.notes[elId][evalIdx][matiere]='NC';}
+  markUnsaved();
+  renderNotesTable();
+}
+
+function saveNote(elId,evalIdx,matiere,val,inputEl){
+  if(!state.notes[elId])state.notes[elId]={};
+  if(!state.notes[elId][evalIdx])state.notes[elId][evalIdx]={};
+  if(val===''||val===null){delete state.notes[elId][evalIdx][matiere];}
+  else{
+    let n=parseFloat(val);
+    if(isNaN(n)){delete state.notes[elId][evalIdx][matiere];if(inputEl)inputEl.value='';}
+    else{
+      if(n<0)n=0;
+      if(n>20)n=20;
+      state.notes[elId][evalIdx][matiere]=n;
+      if(inputEl)inputEl.value=n;
+    }
+  }
+  markUnsaved();
+  updateRow(elId,evalIdx);
+}
+
+function handleNoteKeydown(e,ri,ci){
+  const goto=(r,c)=>{const t=document.getElementById('ni-'+r+'-'+c);if(t){t.focus();t.select();}};
+  if(e.key==='Enter'){e.preventDefault();goto(ri+1,ci);}
+  else if(e.key==='ArrowDown'){e.preventDefault();goto(ri+1,ci);}
+  else if(e.key==='ArrowUp'){e.preventDefault();goto(ri-1,ci);}
+  else if(e.key==='ArrowRight'&&e.target.selectionStart===e.target.value.length){goto(ri,ci+1);}
+  else if(e.key==='ArrowLeft'&&e.target.selectionStart===0){goto(ri,ci-1);}
+}
+function updateRow(elId,ei){
+  const moy=calcMoy(elId,ei),atteint=seuilAtteint(elId,ei);
+  const me=document.getElementById('moy-'+elId+'-'+ei);
+  const se=document.getElementById('seuil-'+elId+'-'+ei);
+  if(me)me.textContent=moy?moy.toFixed(2):'-';
+  if(se)se.innerHTML=`<span class="badge ${moy?(atteint?'badge-success':'badge-danger'):'badge-gray'}">${moy?(atteint?'Oui':'Non'):'-'}</span>`;
+}
+
+// Compte les N.C. (non composants) pour une matière/évaluation
+function countNC(evalIdx,matiere){
+  return state.eleves.filter(el=>((state.notes[el.id]||{})[evalIdx]||{})[matiere]==='NC').length;
+}
+// Inscrits réels = total élèves - N.C. (les N.C. ne sont pas comptés comme "inscrits attendus à composer")
+function getMatiereStats(evalIdx,matiere){
+  const total=state.eleves.length;
+  const nc=countNC(evalIdx,matiere);
+  const inscrits=total-nc;
+  const compose=state.eleves.filter(el=>getNote(el.id,evalIdx,matiere)!==null).length;
+  const valeurs=state.eleves.map(el=>getNote(el.id,evalIdx,matiere)).filter(v=>v!==null);
+  const moyClasse=valeurs.length?valeurs.reduce((a,b)=>a+b,0)/valeurs.length:null;
+  const atteint=valeurs.filter(v=>v>=state.params.seuil).length;
+  const pct=compose>0?Math.round(atteint/compose*100):0;
+  return{total,nc,inscrits,compose,moyClasse,atteint,pct};
+}
+
+let synthViewGlobal=false;
+
+function renderSynthesePage(){
+  document.getElementById('synth-tabs').innerHTML=EVALS.map((ev,i)=>`<button class="eval-tab${(!synthViewGlobal&&state.currentSynthEval===i)?' active':''}" onclick="switchSynthEval(${i})">${ev}</button>`).join('');
+  document.getElementById('synth-global-btn').classList.toggle('active',synthViewGlobal);
+  document.getElementById('synth-table-wrap').style.display=synthViewGlobal?'none':'block';
+  document.getElementById('synth-global-wrap').style.display=synthViewGlobal?'block':'none';
+  if(synthViewGlobal){renderSynthGlobal();}else{renderSynth();}
+}
+function switchSynthEval(i){synthViewGlobal=false;state.currentSynthEval=i;renderSynthesePage();}
+function switchSynthGlobal(){synthViewGlobal=true;renderSynthesePage();}
+
+function renderSynth(){
+  const ei=state.currentSynthEval,total=state.eleves.length;
+
+  // Barre de stats résumée pour cette évaluation
+  const allStats=MATIERES.map(m=>getMatiereStats(ei,m));
+  const composeurs=state.eleves.filter(el=>MATIERES.some(m=>getNote(el.id,ei,m)!==null)).length;
+  const reussisGlobal=state.eleves.filter(el=>seuilAtteint(el.id,ei)).length;
+  const moyEnsemble=allStats.filter(s=>s.moyClasse!==null);
+  const moyGenerale=moyEnsemble.length?moyEnsemble.reduce((a,s)=>a+s.moyClasse,0)/moyEnsemble.length:null;
+  document.getElementById('synth-stats-bar').innerHTML=`
+    <div class="stat-card" style="flex:1;min-width:130px"><div class="stat-icon" style="background:#FCEBC2;color:#8a5a09"><i class="ti ti-users"></i></div><div><div class="stat-label">Élèves ayant composé</div><div class="stat-value" style="font-size:18px">${composeurs}/${total}</div></div></div>
+    <div class="stat-card" style="flex:1;min-width:130px"><div class="stat-icon" style="background:#dcfce7;color:#166534"><i class="ti ti-target-arrow"></i></div><div><div class="stat-label">Seuil atteint (global)</div><div class="stat-value" style="font-size:18px">${composeurs>0?Math.round(reussisGlobal/composeurs*100)+'%':'-'}</div></div></div>
+    <div class="stat-card" style="flex:1;min-width:130px"><div class="stat-icon" style="background:#fef9c3;color:#854d0e"><i class="ti ti-chart-bar"></i></div><div><div class="stat-label">Moyenne classe (matières)</div><div class="stat-value" style="font-size:18px">${moyGenerale!==null?moyGenerale.toFixed(2):'-'}/20</div></div></div>
+  `;
+
+  document.getElementById('synth-tbody').innerHTML=MATIERES.map((m,i)=>{
+    const s=allStats[i];
+    const cls=s.pct>=70?'badge-success':s.pct>=40?'badge-warning':'badge-danger';
+    return`<tr>
+      <td style="font-weight:600">${m}</td>
+      <td>${s.total}</td>
+      <td>${s.nc>0?`<span class="badge badge-warning">${s.nc}</span>`:'<span style="color:#ccc">0</span>'}</td>
+      <td>${s.compose}</td>
+      <td style="font-weight:600;color:${s.moyClasse!==null?(s.moyClasse>=state.params.seuil?'#166534':'#991b1b'):'#888'}">${s.moyClasse!==null?s.moyClasse.toFixed(2):'-'}</td>
+      <td>${s.atteint}</td>
+      <td style="font-weight:500">${s.compose>0?s.pct+'%':'-'}</td>
+      <td><span class="badge ${cls}">${s.compose>0?(s.pct>=70?'Bon niveau':'À renforcer'):'-'}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// Vue globale : toutes les évaluations × toutes les matières en un seul tableau
+function renderSynthGlobal(){
+  let thead=`<tr><th style="position:sticky;left:0;background:#fafafa;z-index:1">Matière</th>`;
+  EVALS.forEach(ev=>{thead+=`<th style="text-align:center" colspan="2">${ev}</th>`;});
+  thead+=`<th style="text-align:center;background:#FCEBC2;color:#8a5a09">Moy. annuelle</th></tr>`;
+  thead+=`<tr><th style="position:sticky;left:0;background:#fafafa;z-index:1;font-size:10px;color:#aaa">sous-total</th>`;
+  EVALS.forEach(()=>{thead+=`<th style="text-align:center;font-size:10px;color:#aaa">Moy.</th><th style="text-align:center;font-size:10px;color:#aaa">%</th>`;});
+  thead+=`<th></th></tr>`;
+  document.getElementById('synth-global-thead').innerHTML=thead;
+
+  const tbody=MATIERES.map((m,mi)=>{
+    let row=`<tr><td style="position:sticky;left:0;background:#fff;font-weight:600;z-index:1">${m}</td>`;
+    const moysParEval=[];
+    EVALS.forEach((ev,ei)=>{
+      const s=getMatiereStats(ei,m);
+      if(s.moyClasse!==null)moysParEval.push(s.moyClasse);
+      const colorMoy=s.moyClasse!==null?(s.moyClasse>=state.params.seuil?'#166534':'#991b1b'):'#ccc';
+      row+=`<td style="text-align:center;font-weight:600;color:${colorMoy}">${s.moyClasse!==null?s.moyClasse.toFixed(1):'-'}</td>`;
+      row+=`<td style="text-align:center;font-size:11px;color:#888">${s.compose>0?s.pct+'%':'-'}</td>`;
+    });
+    const moyAnnuelle=moysParEval.length?moysParEval.reduce((a,b)=>a+b,0)/moysParEval.length:null;
+    row+=`<td style="text-align:center;font-weight:700;background:#FCEBC2;color:#8a5a09">${moyAnnuelle!==null?moyAnnuelle.toFixed(2):'-'}</td>`;
+    row+='</tr>';
+    return row;
+  }).join('');
+  document.getElementById('synth-global-tbody').innerHTML=tbody;
+
+  // Pied : moyenne générale de la classe par évaluation
+  let tfoot=`<tr style="background:#f5f5f0;font-weight:700"><td style="position:sticky;left:0;background:#f5f5f0">Moyenne générale</td>`;
+  const allEvalMoys=[];
+  EVALS.forEach((ev,ei)=>{
+    const moysM=MATIERES.map(m=>getMatiereStats(ei,m).moyClasse).filter(v=>v!==null);
+    const moyEval=moysM.length?moysM.reduce((a,b)=>a+b,0)/moysM.length:null;
+    if(moyEval!==null)allEvalMoys.push(moyEval);
+    tfoot+=`<td colspan="2" style="text-align:center;color:var(--vert-vif)">${moyEval!==null?moyEval.toFixed(2):'-'}</td>`;
+  });
+  const moyAnnGlobale=allEvalMoys.length?allEvalMoys.reduce((a,b)=>a+b,0)/allEvalMoys.length:null;
+  tfoot+=`<td style="text-align:center;background:var(--vert-vif);color:#fff">${moyAnnGlobale!==null?moyAnnGlobale.toFixed(2):'-'}</td></tr>`;
+  document.getElementById('synth-global-tfoot').innerHTML=tfoot;
+}
+
+const MOIS_NOMS=['Septembre','Octobre','Novembre','Décembre','Janvier','Février','Mars','Avril','Mai','Juin'];
+let regViewAnnuel=false;
+let currentRegMois=0;
+
+function getJoursForMois(mois){
+  if(!state.regJours)state.regJours={};
+  return state.regJours[mois]!==undefined?state.regJours[mois]:22;
+}
+function onRegJoursChange(){
+  if(!state.regJours)state.regJours={};
+  state.regJours[currentRegMois]=parseInt(document.getElementById('reg-jours').value)||22;
+  markUnsaved();
+  renderRegistre();
+}
+
+// Calcule, pour un élève et un mois donné, le total de demi-journées d'absence et le taux de présence
+function calcAbsMois(elId,mois){
+  const jours=getJoursForMois(mois);
+  const abs=(state.absences[mois]||{})[elId]||{};
+  let totalAbs=0;
+  Object.values(abs).forEach(v=>{if(v!=='P')totalAbs+=(v==='J'?2:1);});
+  const totalDemiJ=jours*2;
+  return{jours,totalAbs,presences:totalDemiJ-totalAbs,totalDemiJ,
+    pct:totalDemiJ>0?Math.round((totalDemiJ-totalAbs)/totalDemiJ*100):100};
+}
+// Cumul sur tous les mois où des données existent
+function calcAbsAnnuel(elId){
+  let totalAbs=0,totalDemiJ=0;
+  Object.keys(state.absences||{}).forEach(moisStr=>{
+    const mois=parseInt(moisStr);
+    const r=calcAbsMois(elId,mois);
+    // Ne compter le mois que s'il a vraiment été touché (au moins une saisie ou jours personnalisé)
+    const aDesDonnees=Object.keys(state.absences[mois][elId]||{}).length>0;
+    if(aDesDonnees||  (state.regJours&&state.regJours[mois]!==undefined)){
+      totalAbs+=r.totalAbs;totalDemiJ+=r.totalDemiJ;
+    }
+  });
+  return{totalAbs,totalDemiJ,presences:totalDemiJ-totalAbs,
+    pct:totalDemiJ>0?Math.round((totalDemiJ-totalAbs)/totalDemiJ*100):100};
+}
+
+function renderRegistre(){
+  document.getElementById('reg-mois-tabs').innerHTML=MOIS_NOMS.map((m,i)=>
+    `<button class="eval-tab${(!regViewAnnuel&&currentRegMois===i)?' active':''}" onclick="switchRegMois(${i})">${m}</button>`
+  ).join('');
+  document.getElementById('reg-annuel-btn').classList.toggle('active',regViewAnnuel);
+  document.getElementById('reg-jours-field').style.display=regViewAnnuel?'none':'flex';
+  document.getElementById('reg-legend').style.display=regViewAnnuel?'none':'flex';
+  document.getElementById('reg-table-wrap').style.display=regViewAnnuel?'none':'block';
+  document.getElementById('reg-annuel-wrap').style.display=regViewAnnuel?'block':'none';
+  if(regViewAnnuel){renderRegistreAnnuel();}else{renderRegistreMois();}
+}
+function switchRegMois(i){regViewAnnuel=false;currentRegMois=i;renderRegistre();}
+function switchRegAnnuel(){regViewAnnuel=true;renderRegistre();}
+
+function renderRegistreMois(){
+  const mois=currentRegMois;
+  const jours=getJoursForMois(mois);
+  document.getElementById('reg-jours').value=jours;
+  if(!state.absences[mois])state.absences[mois]={};
+  const jCols=Array.from({length:jours},(_,i)=>i+1);
+
+  // Barre de stats du mois
+  if(!state.eleves.length){
+    document.getElementById('reg-stats-bar').innerHTML='';
+  } else {
+    const taux=state.eleves.map(el=>calcAbsMois(el.id,mois).pct);
+    const moyTaux=taux.length?Math.round(taux.reduce((a,b)=>a+b,0)/taux.length):100;
+    const absTotal=state.eleves.reduce((s,el)=>s+calcAbsMois(el.id,mois).totalAbs,0);
+    const eleveLePlusAbsent=state.eleves.map(el=>({el,r:calcAbsMois(el.id,mois)})).sort((a,b)=>b.r.totalAbs-a.r.totalAbs)[0];
+    document.getElementById('reg-stats-bar').innerHTML=`
+      <div class="stat-card" style="flex:1;min-width:130px"><div class="stat-icon" style="background:#dcfce7;color:#166534"><i class="ti ti-checkup-list"></i></div><div><div class="stat-label">Taux de présence moyen</div><div class="stat-value" style="font-size:18px">${moyTaux}%</div></div></div>
+      <div class="stat-card" style="flex:1;min-width:130px"><div class="stat-icon" style="background:#fee2e2;color:#991b1b"><i class="ti ti-calendar-off"></i></div><div><div class="stat-label">Total demi-journées d'abs.</div><div class="stat-value" style="font-size:18px">${absTotal}</div></div></div>
+      <div class="stat-card" style="flex:1;min-width:170px"><div class="stat-icon" style="background:#fef9c3;color:#854d0e"><i class="ti ti-alert-triangle"></i></div><div><div class="stat-label">Le plus absent ce mois</div><div class="stat-value" style="font-size:13px;font-weight:600">${eleveLePlusAbsent&&eleveLePlusAbsent.r.totalAbs>0?eleveLePlusAbsent.el.nom+' ('+eleveLePlusAbsent.r.totalAbs+')':'—'}</div></div></div>
+    `;
+  }
+
+  let html=`<thead><tr>
+    <th style="text-align:left;padding:6px 10px;position:sticky;left:0;background:#fafafa;border:1px solid #e5e5e0;min-width:160px;z-index:2">Élève</th>
+    ${jCols.map(j=>`<th style="text-align:center;padding:4px;min-width:34px;border:1px solid #e5e5e0">${j}</th>`).join('')}
+    <th style="padding:6px 8px;border:1px solid #e5e5e0;color:#dc2626">Abs.</th>
+    <th style="padding:6px 8px;border:1px solid #e5e5e0;color:#16a34a">Prés.</th>
+    <th style="padding:6px 8px;border:1px solid #e5e5e0;color:var(--vert-vif)">Taux</th>
+  </tr></thead><tbody>`;
+  if(!state.eleves.length){
+    html+=`<tr><td style="text-align:center;color:#888;padding:24px" colspan="${jours+4}">Aucun élève. Allez dans "Élèves" pour en ajouter.</td></tr>`;
+  } else {
+    state.eleves.forEach(el=>{
+      if(!state.absences[mois][el.id])state.absences[mois][el.id]={};
+      const abs=state.absences[mois][el.id];
+      const r=calcAbsMois(el.id,mois);
+      const cells=jCols.map(j=>{
+        const v=abs[j]||'P';
+        return`<td style="text-align:center;padding:3px;border:0.5px solid #f0f0f0"><div class="absence-cell abs-${v}" onclick="toggleAbs('${el.id}',${mois},${j},this)">${v}</div></td>`;
+      }).join('');
+      const tauxColor=r.pct>=90?'#166534':r.pct>=75?'#854d0e':'#991b1b';
+      html+=`<tr>
+        <td style="font-weight:600;white-space:nowrap;padding:6px 10px;position:sticky;left:0;background:#fff;border:1px solid #e5e5e0;z-index:1">${el.nom} ${el.prenoms}</td>
+        ${cells}
+        <td style="padding:6px 8px;text-align:center;font-weight:600;color:#dc2626;border:0.5px solid #e5e5e0" id="abstot-${el.id}-${mois}">${r.totalAbs}</td>
+        <td style="padding:6px 8px;text-align:center;font-weight:600;color:#16a34a;border:0.5px solid #e5e5e0" id="prestot-${el.id}-${mois}">${r.presences}</td>
+        <td style="padding:6px 8px;text-align:center;font-weight:600;color:${tauxColor};border:0.5px solid #e5e5e0" id="tauxtot-${el.id}-${mois}">${r.pct}%</td>
+      </tr>`;
+    });
+  }
+  html+='</tbody>';
+  document.getElementById('reg-table').innerHTML=html;
+}
+
+// Vue annuelle : 1 ligne par élève, 1 colonne par mois (absences cumulées) + total/% sur l'année
+function renderRegistreAnnuel(){
+  if(!state.eleves.length){
+    document.getElementById('reg-stats-bar').innerHTML='';
+    document.getElementById('reg-annuel-table').innerHTML='<thead><tr><th style="padding:24px;text-align:center;color:#888">Aucun élève.</th></tr></thead>';
+    return;
+  }
+  // Stats globales sur l'année
+  const pcts=state.eleves.map(el=>calcAbsAnnuel(el.id).pct);
+  const moyTaux=Math.round(pcts.reduce((a,b)=>a+b,0)/pcts.length);
+  const totalAbsAnnee=state.eleves.reduce((s,el)=>s+calcAbsAnnuel(el.id).totalAbs,0);
+  const plusAssidu=state.eleves.map(el=>({el,r:calcAbsAnnuel(el.id)})).sort((a,b)=>b.r.pct-a.r.pct)[0];
+  document.getElementById('reg-stats-bar').innerHTML=`
+    <div class="stat-card" style="flex:1;min-width:130px"><div class="stat-icon" style="background:#FCEBC2;color:#8a5a09"><i class="ti ti-calendar-stats"></i></div><div><div class="stat-label">Taux de présence annuel</div><div class="stat-value" style="font-size:18px">${moyTaux}%</div></div></div>
+    <div class="stat-card" style="flex:1;min-width:130px"><div class="stat-icon" style="background:#fee2e2;color:#991b1b"><i class="ti ti-calendar-off"></i></div><div><div class="stat-label">Total demi-j. d'abs. (année)</div><div class="stat-value" style="font-size:18px">${totalAbsAnnee}</div></div></div>
+    <div class="stat-card" style="flex:1;min-width:170px"><div class="stat-icon" style="background:#dcfce7;color:#166534"><i class="ti ti-medal"></i></div><div><div class="stat-label">Plus assidu(e)</div><div class="stat-value" style="font-size:13px;font-weight:600">${plusAssidu?plusAssidu.el.nom+' ('+plusAssidu.r.pct+'%)':'—'}</div></div></div>
+  `;
+
+  const moisAvecDonnees=MOIS_NOMS.map((nom,i)=>i).filter(i=>
+    (state.absences[i]&&Object.keys(state.absences[i]).some(eid=>Object.keys(state.absences[i][eid]||{}).length>0))
+    || (state.regJours&&state.regJours[i]!==undefined)
+  );
+  const moisAffiches=moisAvecDonnees.length?moisAvecDonnees:[currentRegMois];
+
+  let thead=`<tr><th style="text-align:left;position:sticky;left:0;background:#fafafa;z-index:1">Élève</th>`;
+  moisAffiches.forEach(i=>{thead+=`<th style="text-align:center">${MOIS_NOMS[i].slice(0,3)}</th>`;});
+  thead+=`<th style="text-align:center;color:#dc2626">Total abs.</th><th style="text-align:center;color:var(--vert-vif)">Taux annuel</th></tr>`;
+
+  const tbody=state.eleves.map(el=>{
+    let row=`<tr><td style="font-weight:600;white-space:nowrap;position:sticky;left:0;background:#fff">${el.nom} ${el.prenoms}</td>`;
+    moisAffiches.forEach(i=>{
+      const r=calcAbsMois(el.id,i);
+      row+=`<td style="text-align:center;color:${r.totalAbs>0?'#991b1b':'#ccc'}">${r.totalAbs>0?r.totalAbs:'—'}</td>`;
+    });
+    const annuel=calcAbsAnnuel(el.id);
+    const tauxColor=annuel.pct>=90?'#166534':annuel.pct>=75?'#854d0e':'#991b1b';
+    row+=`<td style="text-align:center;font-weight:700;color:#991b1b">${annuel.totalAbs}</td>`;
+    row+=`<td style="text-align:center;font-weight:700;color:${tauxColor}">${annuel.pct}%</td></tr>`;
+    return row;
+  }).join('');
+  document.getElementById('reg-annuel-table').innerHTML=thead.replace('<tr>','<thead><tr>').replace('</tr>','</tr></thead>')+'<tbody>'+tbody+'</tbody>';
+}
+
+const ABS_CYCLE=['P','M','A','J'];
+function toggleAbs(elId,mois,jour,el){
+  if(!state.absences[mois])state.absences[mois]={};
+  if(!state.absences[mois][elId])state.absences[mois][elId]={};
+  const cur=state.absences[mois][elId][jour]||'P';
+  const next=ABS_CYCLE[(ABS_CYCLE.indexOf(cur)+1)%ABS_CYCLE.length];
+  state.absences[mois][elId][jour]=next;
+  el.className='absence-cell abs-'+next;el.textContent=next;
+  markUnsaved();
+  // Mise à jour ciblée des totaux de la ligne sans tout redessiner
+  const r=calcAbsMois(elId,mois);
+  const at=document.getElementById('abstot-'+elId+'-'+mois);
+  const pt=document.getElementById('prestot-'+elId+'-'+mois);
+  const tt=document.getElementById('tauxtot-'+elId+'-'+mois);
+  if(at)at.textContent=r.totalAbs;
+  if(pt)pt.textContent=r.presences;
+  if(tt){tt.textContent=r.pct+'%';tt.style.color=r.pct>=90?'#166534':r.pct>=75?'#854d0e':'#991b1b';}
+  // Rafraîchir la barre de stats du mois (légère, pas besoin de tout redessiner le tableau)
+  renderRegStatsOnly();
+}
+
+function renderRegStatsOnly(){
+  const mois=currentRegMois;
+  if(!state.eleves.length)return;
+  const taux=state.eleves.map(el=>calcAbsMois(el.id,mois).pct);
+  const moyTaux=taux.length?Math.round(taux.reduce((a,b)=>a+b,0)/taux.length):100;
+  const absTotal=state.eleves.reduce((s,el)=>s+calcAbsMois(el.id,mois).totalAbs,0);
+  const eleveLePlusAbsent=state.eleves.map(el=>({el,r:calcAbsMois(el.id,mois)})).sort((a,b)=>b.r.totalAbs-a.r.totalAbs)[0];
+  document.getElementById('reg-stats-bar').innerHTML=`
+    <div class="stat-card" style="flex:1;min-width:130px"><div class="stat-icon" style="background:#dcfce7;color:#166534"><i class="ti ti-checkup-list"></i></div><div><div class="stat-label">Taux de présence moyen</div><div class="stat-value" style="font-size:18px">${moyTaux}%</div></div></div>
+    <div class="stat-card" style="flex:1;min-width:130px"><div class="stat-icon" style="background:#fee2e2;color:#991b1b"><i class="ti ti-calendar-off"></i></div><div><div class="stat-label">Total demi-journées d'abs.</div><div class="stat-value" style="font-size:18px">${absTotal}</div></div></div>
+    <div class="stat-card" style="flex:1;min-width:170px"><div class="stat-icon" style="background:#fef9c3;color:#854d0e"><i class="ti ti-alert-triangle"></i></div><div><div class="stat-label">Le plus absent ce mois</div><div class="stat-value" style="font-size:13px;font-weight:600">${eleveLePlusAbsent&&eleveLePlusAbsent.r.totalAbs>0?eleveLePlusAbsent.el.nom+' ('+eleveLePlusAbsent.r.totalAbs+')':'—'}</div></div></div>
+  `;
+}
+
+function renderBulletinsPage(){
+  document.getElementById('bul-eleve').innerHTML='<option value="">-- Sélectionner un élève --</option>'+state.eleves.map(e=>`<option value="${e.id}">${e.nom} ${e.prenoms}</option>`).join('');
+  document.getElementById('bul-eval').innerHTML=EVALS.map((ev,i)=>`<option value="${i}">${ev}</option>`).join('')+'<option value="annuel">Bilan annuel</option>';
+  renderBulletin();
+}
+
+// Appréciation automatique selon la moyenne
+function appreciation(m){
+  if(m===null||m===undefined)return"Aucune note saisie pour cette période.";
+  if(m>=16)return"Excellent travail. L'élève fait preuve d'un sérieux exemplaire, à féliciter et encourager à poursuivre sur cette voie.";
+  if(m>=14)return"Très bon trimestre. Des résultats solides dans l'ensemble des matières, l'élève peut continuer ainsi.";
+  if(m>=12)return"Bon travail dans l'ensemble. Quelques efforts supplémentaires permettraient de consolider encore les acquis.";
+  if(m>=10)return"Résultats passables. Un travail plus régulier et soutenu est nécessaire pour progresser durablement.";
+  return"Résultats insuffisants. Un accompagnement renforcé et une assiduité accrue sont indispensables pour combler les lacunes.";
+}
+
+// Assiduité cumulée jusqu'à un mois donné (incluse), ou sur toute l'année si moisLimite est null
+function calcAssiduitePeriode(elId,moisLimite){
+  let totalAbs=0,totalDemiJ=0;
+  Object.keys(state.absences||{}).forEach(moisStr=>{
+    const mois=parseInt(moisStr);
+    if(moisLimite!==null&&mois>moisLimite)return;
+    const aDesDonnees=Object.keys(state.absences[mois][elId]||{}).length>0;
+    const aJoursPersonnalises=state.regJours&&state.regJours[mois]!==undefined;
+    if(!aDesDonnees&&!aJoursPersonnalises)return;
+    const r=calcAbsMois(elId,mois);
+    totalAbs+=r.totalAbs;totalDemiJ+=r.totalDemiJ;
+  });
+  return{totalAbs,totalDemiJ,pct:totalDemiJ>0?Math.round((totalDemiJ-totalAbs)/totalDemiJ*100):100};
+}
+
+// Construit le HTML d'un bulletin pour un élève donné. evalVal = index d'éval (0-5) ou 'annuel'.
+function buildBulletinHTML(elId,evalVal){
+  const el=state.eleves.find(e=>e.id===elId);
+  if(!el)return'<p style="color:#888;font-size:13px;padding:16px">Élève introuvable.</p>';
+  const p=state.params;
+
+  if(evalVal==='annuel'){
+    const ranksGen=calcRangGen();
+    const rows=MATIERES.map(m=>{
+      const rawVals=EVALS.slice(0,5).map((_,i)=>((state.notes[elId]||{})[i]||{})[m]);
+      const moys=EVALS.slice(0,5).map((_,i)=>getNote(elId,i,m));
+      const certRaw=((state.notes[elId]||{})[5]||{})[m];
+      const certVal=getNote(elId,5,m);
+      const moysMoy=moys.filter(v=>v!==null);
+      const moy=moysMoy.length?moysMoy.reduce((a,b)=>a+b,0)/moysMoy.length:null;
+      const lbl=(raw,v)=>raw==='NC'?'N.C.':(v!==null?v.toFixed(1):'-');
+      return`<tr><td style="font-weight:500">${m}</td>${rawVals.map((raw,i)=>`<td style="text-align:center">${lbl(raw,moys[i])}</td>`).join('')}<td style="text-align:center;font-weight:600">${moy?moy.toFixed(2):'-'}</td><td style="text-align:center">${lbl(certRaw,certVal)}</td></tr>`;
+    }).join('');
+    const moyGen=calcMoyGen(elId),rang=ranksGen[elId];
+    const mt=mention(moyGen);
+    const assid=calcAssiduitePeriode(elId,null);
+    return`<div class="bulletin-box bulletin-page-break" style="border-top:5px solid ${mt.fg}">
+      <div class="bulletin-header">
+        <p style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px">MINISTÈRE DES ENSEIGNEMENTS MATERNEL ET PRIMAIRES · BÉNIN</p>
+        <h3>Bulletin annuel de notes</h3>
+        <p>${p.ecole}</p>
+        <p>Année scolaire ${p.annee} · Classe ${p.classe} · Effectif ${state.eleves.length}</p>
+        <div style="margin-top:10px;font-size:13px"><strong>${el.nom} ${el.prenoms}</strong> — Sexe : ${el.sexe}</div>
+      </div>
+      <table class="bul-table">
+        <thead><tr><th>Matière</th>${EVALS.slice(0,5).map(ev=>`<th>${ev}</th>`).join('')}<th>Moy. évals</th><th>Certif.</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div style="margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:13px;background:#f5f5f0;padding:12px;border-radius:8px">
+        <div><div style="font-size:11px;color:#888">Moyenne annuelle</div><div style="font-size:18px;font-weight:700">${moyGen?moyGen.toFixed(2):'-'}/20</div></div>
+        <div><div style="font-size:11px;color:#888">Rang annuel</div><div style="font-size:18px;font-weight:700">${rang?rang+'e/'+state.eleves.length:'-'}</div></div>
+        <div><div style="font-size:11px;color:#888">Seuil atteint</div><div style="margin-top:4px">${moyGen?`<span class="badge ${moyGen>=p.seuil?'badge-success':'badge-danger'}" style="font-size:13px">${moyGen>=p.seuil?'Oui':'Non'}</span>`:'-'}</div></div>
+        <div><div style="font-size:11px;color:#888">Mention</div><div style="margin-top:4px"><span class="badge" style="font-size:13px;background:${mt.bg};color:${mt.fg}">${mt.label}</span></div></div>
+      </div>
+      <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:13px;background:#fdf8ee;padding:12px;border-radius:8px;border:1px solid #f0e6cc">
+        <div><div style="font-size:11px;color:#888">Demi-journées d'absence (année)</div><div style="font-size:16px;font-weight:700;color:${assid.totalAbs>0?'#991b1b':'#166534'}">${assid.totalAbs}</div></div>
+        <div><div style="font-size:11px;color:#888">Taux de présence annuel</div><div style="font-size:16px;font-weight:700">${assid.pct}%</div></div>
+        <div><div style="font-size:11px;color:#888">Assiduité</div><div style="margin-top:4px"><span class="badge ${assid.pct>=90?'badge-success':assid.pct>=75?'badge-warning':'badge-danger'}" style="font-size:12px">${assid.pct>=90?'Très bonne':assid.pct>=75?'Satisfaisante':'À améliorer'}</span></div></div>
+      </div>
+      <div style="margin-top:12px;padding:12px;background:#fff;border:1px solid #e5e5e0;border-radius:8px;font-size:12.5px;line-height:1.5;color:#444">
+        <strong style="color:#888;font-size:11px;text-transform:uppercase;letter-spacing:0.3px">Appréciation générale</strong><br>${appreciation(moyGen)}
+      </div>
+      <div style="margin-top:20px;display:flex;justify-content:space-between;font-size:12px;color:#666;border-top:1px solid #e5e5e0;padding-top:14px">
+        <div><div style="font-weight:600">Enseignant(e)</div><div>${p.enseignant}</div></div>
+        <div style="text-align:right"><div style="font-weight:600">Directeur / Directrice</div><div>${p.directeur}</div></div>
+      </div>
+    </div>`;
+  } else {
+    const ei=parseInt(evalVal);
+    const notes=((state.notes[elId]||{})[ei])||{};
+    const moy=calcMoy(elId,ei),atteint=seuilAtteint(elId,ei);
+    const ranks=calcRangs(ei),rang=ranks[elId];
+    const rows=MATIERES.map(m=>{
+      const raw=notes[m];const num=getNote(elId,ei,m);
+      const label=raw==='NC'?'N.C.':(num!==null?num.toFixed(1):'-');
+      const statusCell=num!==null?`<span class="badge ${num>=p.seuil?'badge-success':'badge-danger'}">${num>=p.seuil?'Oui':'Non'}</span>`:(raw==='NC'?'<span class="badge badge-gray">N.C.</span>':'-');
+      return`<tr><td style="font-weight:500">${m}</td><td style="text-align:center;font-weight:600">${label}</td><td style="text-align:center">20</td><td style="text-align:center">${p.seuil}</td><td style="text-align:center">${statusCell}</td></tr>`;
+    }).join('');
+    const mt=mention(moy);
+    // Mois correspondant approximativement à la période de l'évaluation (Eval1→Sept/Oct, ... Certif→toute l'année)
+    const moisLimitePourEval=[1,3,5,7,9,9][ei]; // index dans MOIS_NOMS, null pour "toute l'année" géré séparément
+    const assid=calcAssiduitePeriode(elId,ei===5?null:moisLimitePourEval);
+    return`<div class="bulletin-box bulletin-page-break" style="border-top:5px solid ${mt.fg}">
+      <div class="bulletin-header">
+        <p style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px">MINISTÈRE DES ENSEIGNEMENTS MATERNEL ET PRIMAIRES · BÉNIN</p>
+        <h3>Bulletin de notes — ${EVALS[ei]}</h3>
+        <p>${p.ecole}</p>
+        <p>Année scolaire ${p.annee} · Classe ${p.classe} · Effectif ${state.eleves.length}</p>
+        <div style="margin-top:10px;font-size:13px"><strong>${el.nom} ${el.prenoms}</strong> — Sexe : ${el.sexe}</div>
+      </div>
+      <table class="bul-table">
+        <thead><tr><th>Matière</th><th>Note obtenue</th><th>Sur</th><th>Seuil exigé</th><th>Seuil atteint ?</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div style="margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:13px;background:#f5f5f0;padding:12px;border-radius:8px">
+        <div><div style="font-size:11px;color:#888">Moyenne</div><div style="font-size:18px;font-weight:700">${moy?moy.toFixed(2):'-'}/20</div></div>
+        <div><div style="font-size:11px;color:#888">Rang</div><div style="font-size:18px;font-weight:700">${rang?rang+'e/'+state.eleves.length:'-'}</div></div>
+        <div><div style="font-size:11px;color:#888">Seuil atteint</div><div style="margin-top:4px">${moy?`<span class="badge ${atteint?'badge-success':'badge-danger'}" style="font-size:13px">${atteint?'Oui':'Non'}</span>`:'-'}</div></div>
+        <div><div style="font-size:11px;color:#888">Mention</div><div style="margin-top:4px"><span class="badge" style="font-size:13px;background:${mt.bg};color:${mt.fg}">${mt.label}</span></div></div>
+      </div>
+      <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:13px;background:#fdf8ee;padding:12px;border-radius:8px;border:1px solid #f0e6cc">
+        <div><div style="font-size:11px;color:#888">Demi-journées d'absence (cumul)</div><div style="font-size:16px;font-weight:700;color:${assid.totalAbs>0?'#991b1b':'#166534'}">${assid.totalAbs}</div></div>
+        <div><div style="font-size:11px;color:#888">Taux de présence (cumul)</div><div style="font-size:16px;font-weight:700">${assid.pct}%</div></div>
+        <div><div style="font-size:11px;color:#888">Assiduité</div><div style="margin-top:4px"><span class="badge ${assid.pct>=90?'badge-success':assid.pct>=75?'badge-warning':'badge-danger'}" style="font-size:12px">${assid.pct>=90?'Très bonne':assid.pct>=75?'Satisfaisante':'À améliorer'}</span></div></div>
+      </div>
+      <div style="margin-top:12px;padding:12px;background:#fff;border:1px solid #e5e5e0;border-radius:8px;font-size:12.5px;line-height:1.5;color:#444">
+        <strong style="color:#888;font-size:11px;text-transform:uppercase;letter-spacing:0.3px">Appréciation</strong><br>${appreciation(moy)}
+      </div>
+      <div style="margin-top:20px;display:flex;justify-content:space-between;font-size:12px;color:#666;border-top:1px solid #e5e5e0;padding-top:14px">
+        <div><div style="font-weight:600">Enseignant(e)</div><div>${p.enseignant}</div></div>
+        <div style="text-align:right"><div style="font-weight:600">Directeur / Directrice</div><div>${p.directeur}</div></div>
+      </div>
+    </div>`;
+  }
+}
+
+function renderBulletin(){
+  const elId=document.getElementById('bul-eleve').value;
+  const evalVal=document.getElementById('bul-eval').value;
+  const div=document.getElementById('bulletin-content');
+  if(!elId){div.innerHTML='<p style="color:#888;font-size:13px;padding:16px">Sélectionnez un élève pour afficher son bulletin.</p>';return;}
+  div.innerHTML=buildBulletinHTML(elId,evalVal);
+}
+
+// Génère et imprime le bulletin de tous les élèves d'un coup, pour l'évaluation actuellement sélectionnée
+function printAllBulletins(){
+  if(!state.eleves.length){alert('Aucun élève à imprimer.');return;}
+  const evalVal=document.getElementById('bul-eval').value;
+  const container=document.getElementById('bulletin-all-content');
+  container.innerHTML=state.eleves.map(el=>buildBulletinHTML(el.id,evalVal)).join('');
+  document.body.classList.add('printing-all');
+  setTimeout(()=>{
+    window.print();
+    setTimeout(()=>{document.body.classList.remove('printing-all');},300);
+  },150);
+}
+
+function renderParams(){
+  const p=state.params;
+  document.getElementById('p-ecole').value=p.ecole;
+  document.getElementById('p-annee').value=p.annee;
+  document.getElementById('p-classe').value=p.classe;
+  document.getElementById('p-enseignant').value=p.enseignant;
+  document.getElementById('p-directeur').value=p.directeur;
+  document.getElementById('p-seuil').value=p.seuil;
+  document.getElementById('p-matieres-min').value=p.matieresMin;
+  renderParamSummary();
+}
+
+function renderParamSummary(){
+  const totalEleves=state.eleves.length;
+  const totalNotes=Object.keys(state.notes||{}).reduce((acc,elId)=>{
+    const evalsObj=state.notes[elId]||{};
+    return acc+Object.values(evalsObj).reduce((a,mObj)=>a+Object.keys(mObj||{}).length,0);
+  },0);
+  const moisAvecAbsences=Object.keys(state.absences||{}).filter(mois=>
+    Object.values(state.absences[mois]||{}).some(elAbs=>Object.keys(elAbs||{}).length>0)
+  ).length;
+  document.getElementById('param-summary-bar').innerHTML=`
+    <div class="stat-card" style="flex:1;min-width:130px"><div class="stat-icon" style="background:#FCEBC2;color:#8a5a09"><i class="ti ti-users"></i></div><div><div class="stat-label">Élèves enregistrés</div><div class="stat-value" style="font-size:18px">${totalEleves}</div></div></div>
+    <div class="stat-card" style="flex:1;min-width:130px"><div class="stat-icon" style="background:#dcfce7;color:#166534"><i class="ti ti-pencil"></i></div><div><div class="stat-label">Notes saisies (total)</div><div class="stat-value" style="font-size:18px">${totalNotes}</div></div></div>
+    <div class="stat-card" style="flex:1;min-width:130px"><div class="stat-icon" style="background:#fef9c3;color:#854d0e"><i class="ti ti-calendar"></i></div><div><div class="stat-label">Mois avec registre rempli</div><div class="stat-value" style="font-size:18px">${moisAvecAbsences}/10</div></div></div>
+    <div class="stat-card" style="flex:1;min-width:130px"><div class="stat-icon" style="background:${hasUnsavedChanges?'#fee2e2':'#dcfce7'};color:${hasUnsavedChanges?'#991b1b':'#166534'}"><i class="ti ti-${hasUnsavedChanges?'alert-circle':'circle-check'}"></i></div><div><div class="stat-label">État de sauvegarde</div><div class="stat-value" style="font-size:13px;font-weight:600">${hasUnsavedChanges?'Non sauvegardé':'À jour'}</div></div></div>
+  `;
+}
+
+function saveParams(){
+  state.params.ecole=document.getElementById('p-ecole').value;
+  state.params.annee=document.getElementById('p-annee').value;
+  state.params.classe=document.getElementById('p-classe').value;
+  state.params.enseignant=document.getElementById('p-enseignant').value;
+  state.params.directeur=document.getElementById('p-directeur').value;
+  state.params.seuil=parseFloat(document.getElementById('p-seuil').value)||10;
+  state.params.matieresMin=parseInt(document.getElementById('p-matieres-min').value)||7;
+  markUnsaved();
+}
+
+// Export léger en .json (sans tout le code HTML de l'app)
+function exportDataJSON(){
+  const payload={
+    _app:'CM1_App',_version:1,_exportedAt:new Date().toISOString(),
+    params:state.params,eleves:state.eleves,notes:state.notes,absences:state.absences,regJours:state.regJours||{}
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='CM1_donnees_'+(state.params.annee||'export')+'.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function loadFromJSON(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const data=JSON.parse(e.target.result);
+      if(!data.eleves||!Array.isArray(data.eleves)){alert('Fichier JSON invalide : structure non reconnue.');return;}
+      state={...state,
+        params:data.params||state.params,
+        eleves:data.eleves||[],
+        notes:data.notes||{},
+        absences:data.absences||{},
+        regJours:data.regJours||{}
+      };
+      markUnsaved();
+      showPage('parametres');
+      alert((data.eleves||[]).length+' élève(s) chargé(s) depuis le fichier JSON.\n\nCliquez sur "Sauvegarder le fichier" pour intégrer ces données au fichier HTML.');
+    }catch(err){alert('Erreur : fichier JSON invalide.\n\nDétail : '+err.message);}
+  };
+  reader.readAsText(file,'UTF-8');
+  input.value='';
+}
+
+function resetNotesOnly(){
+  if(!confirm('Effacer TOUTES les notes de TOUS les élèves et de TOUTES les évaluations ? Les élèves, absences et paramètres seront conservés.'))return;
+  state.notes={};
+  markUnsaved();renderParamSummary();
+  alert('Toutes les notes ont été effacées.');
+}
+
+function resetAbsencesOnly(){
+  if(!confirm('Effacer TOUT le registre d\'appel (tous les mois) ? Les élèves, notes et paramètres seront conservés.'))return;
+  state.absences={};
+  state.regJours={};
+  markUnsaved();renderParamSummary();
+  alert('Le registre d\'appel a été entièrement effacé.');
+}
+
+function openAddEleve(){
+  document.getElementById('modal-title').textContent='Ajouter un élève';
+  document.getElementById('edit-id').value='';
+  document.getElementById('e-nom').value='';
+  document.getElementById('e-prenoms').value='';
+  document.getElementById('e-sexe').value='F';
+  document.getElementById('modal-eleve').classList.add('open');
+  setTimeout(()=>document.getElementById('e-nom').focus(),100);
+}
+
+function editEleve(id){
+  const el=state.eleves.find(e=>e.id===id);if(!el)return;
+  document.getElementById('modal-title').textContent="Modifier l'élève";
+  document.getElementById('edit-id').value=id;
+  document.getElementById('e-nom').value=el.nom;
+  document.getElementById('e-prenoms').value=el.prenoms;
+  document.getElementById('e-sexe').value=el.sexe;
+  document.getElementById('modal-eleve').classList.add('open');
+}
+
+function closeModal(){document.getElementById('modal-eleve').classList.remove('open');}
+
+function saveEleve(){
+  const id=document.getElementById('edit-id').value;
+  const nom=document.getElementById('e-nom').value.trim().toUpperCase();
+  const prenoms=document.getElementById('e-prenoms').value.trim();
+  const sexe=document.getElementById('e-sexe').value;
+  if(!nom||!prenoms){alert('Veuillez remplir le nom et les prénoms.');return;}
+  if(id){const el=state.eleves.find(e=>e.id===id);if(el){el.nom=nom;el.prenoms=prenoms;el.sexe=sexe;}}
+  else{state.eleves.push({id:uid(),nom,prenoms,sexe});}
+  markUnsaved();closeModal();renderEleves();
+}
+
+function deleteEleve(id){
+  if(!confirm('Supprimer cet élève et toutes ses données ?'))return;
+  state.eleves=state.eleves.filter(e=>e.id!==id);
+  delete state.notes[id];
+  Object.keys(state.absences).forEach(m=>{if(state.absences[m])delete state.absences[m][id];});
+  markUnsaved();renderEleves();
+}
+
+function importExcel(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const wb=XLSX.read(e.target.result,{type:'array'});
+      let added=0;
+
+      // Stratégie 1 : chercher la feuille "Régistre d'appel" (fichier original béninois)
+      const registreSheet = wb.SheetNames.find(n=>
+        n.toLowerCase().includes('gistre') || n.toLowerCase().includes('appel')
+      );
+      if(registreSheet){
+        const ws=wb.Sheets[registreSheet];
+        // Lire sans en-tête pour chercher la ligne avec Nom/Prénoms/Sexe
+        const raw=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+        let headerRow=-1;
+        let colNom=-1,colPrenoms=-1,colSexe=-1;
+        for(let i=0;i<raw.length;i++){
+          const row=raw[i].map(c=>c.toString().trim());
+          const iNom=row.findIndex(c=>c==='Nom');
+          const iPrenoms=row.findIndex(c=>c==='Prénoms'||c==='Prenoms');
+          const iSexe=row.findIndex(c=>c.toLowerCase()==='sexe');
+          if(iNom>=0&&iPrenoms>=0&&iSexe>=0){
+            headerRow=i;colNom=iNom;colPrenoms=iPrenoms;colSexe=iSexe;break;
+          }
+        }
+        if(headerRow>=0){
+          for(let i=headerRow+1;i<raw.length;i++){
+            const row=raw[i];
+            const nom=(row[colNom]||'').toString().trim().toUpperCase();
+            const prenoms=(row[colPrenoms]||'').toString().trim();
+            const sexe=(row[colSexe]||'F').toString().trim().toUpperCase();
+            // Arrêter si ligne vide ou si c'est une ligne de total/entête répété
+            if(!nom||nom==='NOM'||nom==='TOTAL'||nom==='NAN') continue;
+            if(prenoms&&nom){
+              state.eleves.push({id:uid(),nom,prenoms,sexe:sexe==='M'?'M':'F'});
+              added++;
+            }
+          }
+        }
+      }
+
+      // Stratégie 2 : feuille "Eva Som 1" (fichier original, autre feuille)
+      if(added===0){
+        const evaSom=wb.SheetNames.find(n=>n.toLowerCase().includes('eva som 1')||n.toLowerCase().includes('eva som1'));
+        if(evaSom){
+          const ws=wb.Sheets[evaSom];
+          const raw=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+          // En-tête en ligne 1 (index 1), données à partir de ligne 2
+          const header=raw[1]||raw[0];
+          const colNom=header.findIndex(c=>c.toString().trim()==='Nom');
+          const colPrenoms=header.findIndex(c=>c.toString().trim()==='Prénoms'||c.toString().trim()==='Prenoms');
+          const colSexe=header.findIndex(c=>c.toString().trim().toLowerCase()==='sexe');
+          if(colNom>=0&&colPrenoms>=0){
+            for(let i=2;i<raw.length;i++){
+              const row=raw[i];
+              const nom=(row[colNom]||'').toString().trim().toUpperCase();
+              const prenoms=(row[colPrenoms]||'').toString().trim();
+              const sexe=colSexe>=0?(row[colSexe]||'F').toString().trim().toUpperCase():'F';
+              if(nom&&prenoms&&nom!=='NOM'){
+                state.eleves.push({id:uid(),nom,prenoms,sexe:sexe==='M'?'M':'F'});added++;
+              }
+            }
+          }
+        }
+      }
+
+      // Stratégie 3 : première feuille avec colonnes Nom/Prénoms/Sexe (fichier modèle)
+      if(added===0){
+        const ws=wb.Sheets[wb.SheetNames[0]];
+        const data=XLSX.utils.sheet_to_json(ws,{defval:''});
+        data.forEach(row=>{
+          const nom=(row['Nom']||row['NOM']||row['nom']||'').toString().trim().toUpperCase();
+          const prenoms=(row['Prénoms']||row['Prenoms']||row['PRÉNOMS']||row['PRENOMS']||row['prenoms']||'').toString().trim();
+          const sexe=(row['Sexe']||row['SEXE']||row['sexe']||'F').toString().trim().toUpperCase();
+          if(nom&&prenoms&&nom!=='NOM'){
+            state.eleves.push({id:uid(),nom,prenoms,sexe:sexe==='M'?'M':'F'});added++;
+          }
+        });
+      }
+
+      if(added>0){
+        markUnsaved();renderEleves();
+        alert(added+' élève(s) importé(s) avec succès !\n\nCliquez sur "Sauvegarder le fichier" dans Paramètres pour conserver vos données.');
+      } else {
+        alert('Aucun élève trouvé dans ce fichier.\n\nAssurez-vous que le fichier contient les colonnes :\nNom | Prénoms | Sexe');
+      }
+    }catch(err){
+      alert('Erreur de lecture du fichier.\n\nDétail : '+err.message);
+    }
+  };
+  reader.readAsArrayBuffer(file);input.value='';
+}
+
+function resetAll(){
+  if(!confirm('ATTENTION : Cela effacera TOUS les élèves, notes et absences. Continuer ?'))return;
+  state={params:state.params,eleves:[],notes:{},absences:{},regJours:{},currentEval:0,currentSynthEval:0};
+  markUnsaved();showPage('dashboard');
+}
+
+// Avertir si on quitte sans sauvegarder
+window.addEventListener('beforeunload',function(e){
+  if(hasUnsavedChanges){e.preventDefault();e.returnValue='';}
+});
+
+document.getElementById('e-nom').addEventListener('keydown',e=>{if(e.key==='Enter')saveEleve();});
+document.getElementById('e-prenoms').addEventListener('keydown',e=>{if(e.key==='Enter')saveEleve();});
+
+loadState();
+renderDashboard();
+</script>
+</body>
+</html>
